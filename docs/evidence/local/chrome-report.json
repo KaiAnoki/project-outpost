@@ -2,12 +2,12 @@
   "channel": "chrome",
   "url": "http://127.0.0.1:8080",
   "headless": false,
-  "startedUtc": "2026-10-20T21:13:10.910Z",
+  "startedUtc": "2026-10-20T21:27:06.542Z",
   "checks": [
     "Unity Web loads and Home renders at 1366x768",
     "Home launches Arena01 and held keyboard input moves the rendered pilot",
     "Escape pauses and movement does not advance the paused simulation",
-    "Real window minimize/focus loss pauses and explicit Resume returns to testing",
+    "Real focus loss pauses; explicit resume suppresses held dodge and released input stops",
     "Dodge moves the pilot and cannot immediately repeat",
     "Arena wall stops sustained movement",
     "Return Home and two additional arena/replay transitions remain functional",
@@ -82,7 +82,7 @@
     }
   ],
   "browserVersion": "155.0.8059.85",
-  "loadMilliseconds": 3384,
+  "loadMilliseconds": 3341,
   "build": {
     "unityVersion": "6000.3.26f1",
     "version": "0.0.1",
@@ -91,41 +91,42 @@
     "timestampUtc": "2026-10-20T21:08:02.2320077Z",
     "milestone": "Phase 0 foundation; primitive placeholder art; combat pending"
   },
-  "rightMovementPixels": 69.98184080297483,
+  "rightMovementPixels": 68.33021352183778,
   "focusWhileMinimized": false,
-  "dodgeMovementPixels": 124.13917011931085,
+  "resumeMovementPixels": 56.51894679323002,
+  "dodgeMovementPixels": 123.30588850924983,
   "resourceTiming": [
     {
       "name": "http://127.0.0.1:8080/Build/WebPreview.loader.js",
-      "duration": 6,
+      "duration": 4.099999997764826,
       "encodedBodySize": 47867,
       "transferSize": 48167
     },
     {
       "name": "http://127.0.0.1:8080/build-info.json",
-      "duration": 5.699999999254942,
+      "duration": 3.7999999970197678,
       "encodedBodySize": 310,
       "transferSize": 610
     },
     {
       "name": "http://127.0.0.1:8080/Build/WebPreview.framework.js.unityweb",
-      "duration": 3.300000000745058,
+      "duration": 1.800000000745058,
       "encodedBodySize": 88382,
       "transferSize": 88682
     },
     {
       "name": "http://127.0.0.1:8080/Build/WebPreview.wasm.unityweb",
-      "duration": 30.399999998509884,
+      "duration": 25.100000001490116,
       "encodedBodySize": 10828572,
       "transferSize": 10828872
     },
     {
       "name": "http://127.0.0.1:8080/Build/WebPreview.data.unityweb",
-      "duration": 7.899999998509884,
+      "duration": 6.100000001490116,
       "encodedBodySize": 2776367,
       "transferSize": 2776667
     }
   ],
   "result": "Passed",
-  "finishedUtc": "2026-10-20T21:13:31.293Z"
+  "finishedUtc": "2026-10-20T21:27:27.581Z"
 }

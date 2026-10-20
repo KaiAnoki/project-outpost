@@ -1,6 +1,5 @@
-Project Outpost source initiation validation | 2026-10-20
-Unity and browser runtime checks are blocked. This is not a playable-build acceptance report.
-
+Project Outpost Phase 0 validation | 2026-10-20T21:27:25.3431133Z
+COMMAND: ./BuildScripts/Test-Core.ps1
 PASS: Stationary dodge is rejected
 PASS: First moving dodge starts immediately
 PASS: Dodge is active inside its window
@@ -14,12 +13,23 @@ PASS: Time before activation is not an active dodge
 PASS: Final dash frame uses only remaining duration
 PASS: Completed dash contributes no extra movement
 Pure C# rules: 12 checks passed. Unity tests were not run by this script.
+COMMAND: ./BuildScripts/Test-SourceSyntax.ps1
 C# syntax parsed for 16 files. Unity assembly references and API compatibility were not compiled.
-✔ rejects an absent Unity export (3.8033ms)
-✔ rejects missing WebAssembly (2.6563ms)
-✔ rejects a copied unexpanded template (3.4269ms)
-✔ rejects an empty data asset (2.6563ms)
-✔ accepts file layout without claiming browser verification (3.3447ms)
+COMMAND: ./BuildScripts/Test-ProcessRunner.ps1
+PASS: process runner waits for completion and returns the actual nonzero child exit code.
+PASS: process runner preserves argument boundaries.
+COMMAND: ./BuildScripts/Test-Toolchain.ps1
+PASS: installed editor version 6000.3.26f1_de8167e7440c matches the project.
+PASS: Web Build Support is installed.
+PASS: com.unity.render-pipelines.universal 17.3.0 matches the bundled core package.
+PASS: com.unity.test-framework 1.6.0 matches the bundled core package.
+Toolchain file checks passed. License activation, package resolution and Unity compilation are separate checks.
+COMMAND: node --test BuildScripts/export-validation.test.mjs
+✔ rejects an absent Unity export (4.3722ms)
+✔ rejects missing WebAssembly (3.1214ms)
+✔ rejects a copied unexpanded template (3.6039ms)
+✔ rejects an empty data asset (4.1102ms)
+✔ accepts file layout without claiming browser verification (3.79ms)
 ℹ tests 5
 ℹ suites 0
 ℹ pass 5
@@ -27,12 +37,41 @@ C# syntax parsed for 16 files. Unity assembly references and API compatibility w
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 63.3915
-Source integrity passed: 52 unique asset GUIDs, 3 scene entries and package JSON. Unity compilation and execution were not checked.
-Render Blueprint validated against current public JSON Schema. No deployment performed.
-All three scene YAML files parsed. Unity deserialization remains untested.
-Web template JavaScript syntax parsed after substituting Unity macros. Browser behavior untested.
-Source finalization rerun left every existing file unchanged.
-BLOCKED as expected: Unity 6000.3.26f1 is required and was not found at C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Unity.exe. Install it with Web Build Support in Unity Hub, or provide -UnityPath.
-BLOCKED as expected: Missing or empty Unity export file: index.html
-Not run: Unity import/compilation, Unity tests, local Web execution, Render deployment, desktop gameplay, performance checks, mobile or LAN.
+ℹ duration_ms 70.1938
+COMMAND: node BuildScripts/check-source.mjs
+Source integrity passed: 58 unique project GUIDs, 7930 resolved package GUIDs, 3 scene entries and package JSON. This script does not execute Unity.
+COMMAND: node BuildScripts/validate-export.mjs
+Export file integrity passed: 9ff7e4636be6451f87db403722acba0b. Browser execution remains a separate required check.
+
+COMMAND: ./BuildScripts/Test-Phase0Evidence.ps1
+PASS: recorded Unity EditMode 4/4, no failed or skipped tests.
+PASS: recorded Unity PlayMode 7/7, no failed or skipped tests.
+PASS: recorded local chrome 155.0.8059.85, 10 checks, build 9ff7e4636be6451f87db403722acba0b, load 3341ms.
+PASS: recorded local msedge 155.0.4283.62, 10 checks, build 9ff7e4636be6451f87db403722acba0b, load 3338ms.
+PASS: recorded render chrome 155.0.8059.85, 10 checks, build 9ff7e4636be6451f87db403722acba0b, load 4029ms.
+PASS: recorded render msedge 155.0.4283.62, 10 checks, build 9ff7e4636be6451f87db403722acba0b, load 3834ms.
+PASS: six recorded HTTPS asset hashes match the tested export; deployment receipt is live/static_site.
+Evidence consistency passed. This reads recorded execution artifacts; it does not rerun Unity or browsers.
+
+ACTUAL UNITY EXECUTION (logs and NUnit XML retained in docs/evidence):
+./BuildScripts/Invoke-Unity.ps1 -Action Prepare => process exit 0, actual import/compilation complete.
+./BuildScripts/Invoke-Unity.ps1 -Action EditMode => process exit 0, 4 passed / 4 total, 0 failed, 0 skipped.
+./BuildScripts/Invoke-Unity.ps1 -Action PlayMode => process exit 0, 7 passed / 7 total, 0 failed, 0 skipped.
+$env:OUTPOST_SOURCE_COMMIT = 'a9fc7f2ab23c1f526da32102d2ce0774590d543b'
+./BuildScripts/Invoke-Unity.ps1 -Action Web => process exit 0, Build Finished Result Success.
+Build ID: 9ff7e4636be6451f87db403722acba0b
+Build timestamp: 2026-10-20T21:08:02.2320077Z
+
+ACTUAL BROWSER EXECUTION (headed Chrome and Edge):
+node BuildScripts/serve-preview.mjs
+node BuildScripts/check-browser.mjs http://127.0.0.1:8080
+node BuildScripts/check-browser.mjs https://outpost-pc-preview.onrender.com
+Evidence directories: docs/evidence/local and docs/evidence/render.
+Each run: 10 passing checks; actual screenshots, browser versions, build stamp, requests and resource timing retained.
+Total: 40 checks across 2 browsers x 2 origins.
+Each final run: zero page exceptions, failed requests, HTTP errors, console errors; six nonfatal WebGL format-query warnings retained.
+6/6 HTTPS files matched the local export SHA-256, docs/evidence/render-asset-integrity.json.
+Deployment: live Static Site srv-dbbtkeafngtc73a58nsg, deploy dep-dbbtkeqfngtc73a58psg.
+Preview commit: 49fc091fedb24f3c7096b1c78c0c3a9e9c87f893 on web-preview.
+Historical licensing exit 198 resolved. Token-update diagnostic remains followed by successful active entitlement resolution.
+No sustained FPS, memory, combat, progression, mobile or LAN result is claimed.

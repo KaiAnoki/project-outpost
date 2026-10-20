@@ -1,6 +1,6 @@
-# Deployment template only. No service has been created.
+# Existing Static Site: srv-dbbtkeafngtc73a58nsg in authorized My Workspace.
 # Publish this source plus a verified prebuilt WebPreview export on a preview branch.
-# Check the intended existing service and workspace before using this name.
+# Suggested headers below are configuration guidance; observed headers are in evidence.
 services:
   - type: web
     runtime: static

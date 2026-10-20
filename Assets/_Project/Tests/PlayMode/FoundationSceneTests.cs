@@ -1,9 +1,11 @@
 using System.Collections;
+using System.Linq;
 using NUnit.Framework;
 using Outpost.Core;
 using Outpost.Input;
 using Outpost.Player;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -130,11 +132,14 @@ namespace Outpost.Tests
                 Assert.That(Object.FindObjectsByType<PlayerController>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
                 Assert.That(Object.FindObjectsByType<Camera>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
                 Assert.That(Object.FindObjectsByType<Outpost.UI.FoundationHud>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+                Assert.That(Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+                Assert.That(InputSystem.ListEnabledActions().Count(action => action.actionMap?.name == "Desktop"), Is.EqualTo(4));
                 SceneManager.LoadScene("Home");
                 yield return null;
                 yield return null;
                 Assert.That(Object.FindObjectsByType<PlayerController>(FindObjectsSortMode.None).Length, Is.Zero);
                 Assert.That(Object.FindObjectsByType<Camera>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+                Assert.That(InputSystem.ListEnabledActions().Count(action => action.actionMap?.name == "Desktop"), Is.Zero);
             }
             LogAssert.NoUnexpectedReceived();
         }

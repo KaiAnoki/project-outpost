@@ -1,15 +1,18 @@
 # Phase 0 status
 
-Updated October 20, 2026. Phase 0 verification is in progress. Phase 1 has not started.
+**PASS — October 20, 2026.** The actual project imports, compiles, passes 4 edit-mode and 7 play-mode tests, exports to Web, and passes 10 checks in both Chrome and Edge over local HTTP and Render HTTPS. Phase 1 has not started.
 
-Unity Hub 3.22.3.65535, Unity 6000.3.26f1_de8167e7440c and Web Build Support are installed from signed, hash-verified vendor installers. The editor and module installers exited 0.
+Preview: https://outpost-pc-preview.onrender.com
+Private source: https://github.com/KaiAnoki/project-outpost
 
-The initial licensing failure, exit 198, is historical and resolved. Unity now resolves entitlements and imports the real project. The first package import failed inside UPM's Burst extraction. Both the bundled and fresh registry archives matched SHA-1 2f3d916873ea867ff077372df3fe42447ba7d4c6 and passed Python gzip and Node zlib checks. Extracting that verified archive to this project's generated package cache allowed import to succeed. No engine files or shared package cache were changed.
+Unity Hub 3.22.3.65535, Unity 6000.3.26f1_de8167e7440c and Web Build Support are installed. The actual editor resolved URP 17.3.0, Input System 1.20.1 and Test Framework 1.6.0. Initial licensing exit 198 is historical and resolved. Verified Burst cache recovery is documented and rerunnable without modifying shared caches or engine files.
 
-URP 17.3.0, Input System 1.20.1 and Test Framework 1.6.0 have now resolved in the actual editor. Packages/packages-lock.json records the resolved dependency graph.
+Repairs established through execution: wait for Unity's actual process exit; synchronize runtime-created physics before movement; preserve native primitive components during Web stripping; fit the canvas within desktop viewports; serve accurate HTTP lengths; and remove favicon request errors. Play-mode regressions cover independent movement/aim, dodge at 30/60/144 FPS, cover collision, cameras, HUD, audio listeners and input actions across scene transitions.
 
-Unity Prepare exits 0. The real edit-mode suite passes 4/4, and play-mode passes 7/7. Play-mode initially exposed a first-movement collision failure; synchronizing runtime-authored physics transforms in ArenaFactory fixed it. New tests cover movement/aim independence, frame-rate-independent dodge distance, cover collision and repeated transitions. The PowerShell process runner also now waits for the actual Unity process exit, verified with real child-process checks.
+Build `9ff7e4636be6451f87db403722acba0b` comes from Unity source `a9fc7f2ab23c1f526da32102d2ce0774590d543b` at `2026-10-20T21:08:02.2320077Z`. Render preview revision is `49fc091fedb24f3c7096b1c78c0c3a9e9c87f893`, branch `web-preview`. Later commits add tests and evidence only. Every served export file matched the local tested file by SHA-256.
 
-The authorized private repository is https://github.com/KaiAnoki/project-outpost. Render workspace My Workspace, tea-d9km7oajnfac739fbrl0, is authorized. Existing services were inspected and no Outpost service exists yet. No unrelated or paid resource was created.
+Service `srv-dbbtkeafngtc73a58nsg` is a Static Site in authorized My Workspace. Deploy `dep-dbbtkeqfngtc73a58psg` is live. Render validates and serves prebuilt output; automatic deploys are off. No paid infrastructure or unrelated service was added or modified.
 
-Next: export Unity Web, exercise the real local HTTP build in Chrome and Edge, publish that verified export to Render, and repeat checks at the HTTPS URL. There is no public preview or measured browser result yet. PHASE0_ACCEPTANCE.md will be updated from actual runtime evidence before declaring completion.
+**Remaining Phase 0 blockers: none.** Six nonfatal WebGL format-query warnings per browser run are retained; zero console errors, page exceptions, failed requests or HTTP asset errors occurred. Unity's licensing client logs a token-update diagnostic before resolving the active Personal entitlement successfully. The first import's automatic URP global-settings creation warning is also retained. Logs are not claimed to be warning-free.
+
+Art remains clearly labeled primitive placeholders. Browser loading time and asset transfer are measured; sustained FPS and memory profiling remain later profiling work and are not claimed here. No combat, full mission, progression, saves, mobile or LAN acceptance is claimed. See PHASE0_ACCEPTANCE.md and VALIDATION.txt for observed evidence.

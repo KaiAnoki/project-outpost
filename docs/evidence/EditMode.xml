@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-20 21:13:51Z" end-time="2026-10-20 21:13:51Z" duration="0.0226697">
+  <test-suite type="TestSuite" id="1000" name="Project Outpost" fullname="Project Outpost" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-20 21:13:51Z" end-time="2026-10-20 21:13:51Z" duration="0.022670" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1006" name="Outpost.EditModeTests.dll" fullname="C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/Library/ScriptAssemblies/Outpost.EditModeTests.dll" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-20 21:13:51Z" end-time="2026-10-20 21:13:51Z" duration="0.018116" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="2536" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1007" name="Outpost" fullname="Outpost" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-20 21:13:51Z" end-time="2026-10-20 21:13:51Z" duration="0.017846" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1008" name="Tests" fullname="Outpost.Tests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-20 21:13:51Z" end-time="2026-10-20 21:13:51Z" duration="0.017754" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="DodgeClockTests" fullname="Outpost.Tests.DodgeClockTests" classname="Outpost.Tests.DodgeClockTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-20 21:13:51Z" end-time="2026-10-20 21:13:51Z" duration="0.017096" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1003" name="DurationAndCooldownHaveExactBoundaries" fullname="Outpost.Tests.DodgeClockTests.DurationAndCooldownHaveExactBoundaries" methodname="DurationAndCooldownHaveExactBoundaries" classname="Outpost.Tests.DodgeClockTests" runstate="Runnable" seed="1901272375" result="Passed" start-time="2026-10-20 21:13:51Z" end-time="2026-10-20 21:13:51Z" duration="0.009297" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="LastFrameCannotOvershootDodgeDistance" fullname="Outpost.Tests.DodgeClockTests.LastFrameCannotOvershootDodgeDistance" methodname="LastFrameCannotOvershootDodgeDistance" classname="Outpost.Tests.DodgeClockTests" runstate="Runnable" seed="1115928757" result="Passed" start-time="2026-10-20 21:13:51Z" end-time="2026-10-20 21:13:51Z" duration="0.000294" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="RejectsNonFiniteTimes" fullname="Outpost.Tests.DodgeClockTests.RejectsNonFiniteTimes" methodname="RejectsNonFiniteTimes" classname="Outpost.Tests.DodgeClockTests" runstate="Runnable" seed="687916574" result="Passed" start-time="2026-10-20 21:13:51Z" end-time="2026-10-20 21:13:51Z" duration="0.000125" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="RejectsStationaryInputWithoutSpendingCooldown" fullname="Outpost.Tests.DodgeClockTests.RejectsStationaryInputWithoutSpendingCooldown" methodname="RejectsStationaryInputWithoutSpendingCooldown" classname="Outpost.Tests.DodgeClockTests" runstate="Runnable" seed="830351702" result="Passed" start-time="2026-10-20 21:13:51Z" end-time="2026-10-20 21:13:51Z" duration="0.000074" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/mwpup/AppData/LocalLow/Independent/Project Outpost\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

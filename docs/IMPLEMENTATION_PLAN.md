@@ -1,21 +1,20 @@
 # Phase 0 completion plan
 
-Contract: the user's completion request and WAVE_SHOOTER_BLUEPRINT.md. Finish the real foundation and verify local and deployed Web builds before Phase 1.
+Completed October 20, 2026. The user's Phase 0 request controls scope; the broader embedded assignment in the blueprint does not authorize Phase 1 here.
 
-- [x] Inspect the actual source, prior checks, Git state, and blueprint gate.
-- [x] Preserve initial source in Git and create/push the authorized private project-outpost repository.
-- [x] Install Unity Hub, Unity 6000.3.26f1, and Web Build Support from verified vendor installers.
-- [x] Check bundled core versions and repair the Test Framework pin.
-- [x] Attempt real Unity import and record licensing failure, exit 198.
-- [x] Repair process waiting and verify it with real child-process checks.
-- [x] Add desktop play-mode regression test sources. Execution pending.
-- [ ] User signs in to Unity Hub and activates an eligible license.
-- [ ] Import the project and repair observed package, compilation, scene and rendering errors.
-- [ ] Run Unity edit-mode and play-mode tests and fix failures without weakening assertions.
-- [ ] Exercise actual input, motion, aim, collision, dodge, pause, focus, repeated transitions and layout.
-- [ ] Export a real Web build with truthful source/build metadata and test locally over HTTP.
-- [ ] Publish the verified export from the private repository to a Render Static Site in My Workspace.
-- [ ] Repeat acceptance checks at the HTTPS URL in Chrome and Edge; inspect assets and console.
-- [ ] Record passing runtime evidence before declaring Phase 0 complete.
+- [x] Inspect and preserve the actual source and Git state.
+- [x] Create and push the authorized private project-outpost repository.
+- [x] Install and verify Unity Hub, Unity 6000.3.26f1 and Web Build Support.
+- [x] Resolve licensing and repair observed Burst extraction failure.
+- [x] Import project and verify URP, Input System and test package resolution.
+- [x] Repair Unity process waiting and verify real child-process behavior.
+- [x] Run actual Unity suites; fix first-step physics synchronization and add regression coverage.
+- [x] Verify scenes, input, aim, dodge, collision and repeated object/input lifecycles.
+- [x] Export real Unity Web and fix native primitive stripping discovered in-browser.
+- [x] Test local Chrome and Edge controls, focus, pause, replay, layouts, fullscreen, loading and errors.
+- [x] Inspect authorized Render services and publish verified export to Outpost Static Site.
+- [x] Repeat browser checks over HTTPS and compare all six served export hashes.
+- [x] Record logs, XML, reports, screenshots, deployment receipt and acceptance results.
+- [x] Package and verify complete source and evidence for handoff.
 
-Bootstrap -> Home -> Arena01 remains the architecture. Do not add Phase 1 combat, progression, mobile controls, or networking while this gate is blocked.
+Phase 0 passes the gate documented in PHASE0_ACCEPTANCE.md. Phase 1 remains unstarted. Combat, progression, mobile and networking remain outside this delivery.

@@ -1,0 +1,19 @@
+{
+  "url": "https://outpost-pc-preview.onrender.com",
+  "workspaceId": "tea-d9km7oajnfac739fbrl0",
+  "serviceId": "srv-dbbtkeafngtc73a58nsg",
+  "serviceType": "static_site",
+  "deployId": "dep-dbbtkeqfngtc73a58psg",
+  "status": "live",
+  "finishedAtUtc": "2026-10-20T21:16:54.543454Z",
+  "deploymentCommit": "49fc091fedb24f3c7096b1c78c0c3a9e9c87f893",
+  "branch": "web-preview",
+  "buildId": "9ff7e4636be6451f87db403722acba0b",
+  "buildSourceCommit": "a9fc7f2ab23c1f526da32102d2ce0774590d543b",
+  "buildTimestampUtc": "2026-10-20T21:08:02.2320077Z",
+  "repository": "https://github.com/KaiAnoki/project-outpost",
+  "repositoryVisibility": "private",
+  "autoDeploy": "off",
+  "publishPath": "WebPreview",
+  "buildCommand": "node BuildScripts/validate-export.mjs"
+}

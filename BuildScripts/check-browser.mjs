@@ -52,7 +52,10 @@ for (const channel of channels) {
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   await cdp.send('Emulation.setFocusEmulationEnabled',{enabled:false});
-  page.on('console', message => { if (['warning','error'].includes(message.type())) report.console.push({level:message.type(),text:message.text()}); });
+  page.on('console', message => {
+    if (['warning','error'].includes(message.type())) report.console.push({level:message.type(),text:message.text()});
+    if(message.type()==='error'&&report.console.filter(entry=>entry.level==='error').length<=3) console.error(`${channel}: console error ${message.text()}`);
+  });
   page.on('pageerror', error => report.pageErrors.push(error.message));
   page.on('requestfailed', request => report.failedRequests.push({url:request.url(),error:request.failure()?.errorText}));
   page.on('response', response => {
@@ -87,7 +90,9 @@ for (const channel of channels) {
   try {
     const start = Date.now();
     await page.goto(url,{waitUntil:'domcontentloaded'});
-    await page.waitForFunction(() => document.querySelector('#loading')?.style.display === 'none',null,{timeout:180000});
+    await page.waitForFunction(() => document.querySelector('#loading')?.style.display === 'none' || document.querySelector('#status')?.textContent.startsWith('Unable to load'),null,{timeout:180000});
+    const loadStatus=await page.locator('#status').textContent();
+    assert.ok(!loadStatus.startsWith('Unable to load'),loadStatus);
     await waitForHome();
     report.loadMilliseconds = Date.now()-start;
     report.build = await (await context.request.get(new URL('build-info.json',url.endsWith('/')?url:url+'/').href)).json();
@@ -119,8 +124,18 @@ for (const channel of channels) {
     await page.bringToFront(); await page.waitForTimeout(200);
     const focusPaused = await shot('focus-paused');
     assert.ok(changedFraction(paused,focusPaused) < 0.003,'Focus loss did not reproduce the observed paused view');
+    const resumeStart = moved;
+    await page.keyboard.down('d'); await page.keyboard.down('Space');
     await clickCanvas(640,387); await aim();
-    check('Real window minimize/focus loss pauses and explicit Resume returns to testing');
+    await page.keyboard.up('d'); await page.keyboard.up('Space');
+    const resumed = cyanPosition(await canvas.screenshot());
+    const resumeMovement = Math.hypot(resumed.x-resumeStart.x,resumed.y-resumeStart.y);
+    assert.ok(resumeMovement < 60,'Held Space caused an unintended dodge on resume');
+    await page.waitForTimeout(500);
+    const released = cyanPosition(await canvas.screenshot());
+    assert.ok(Math.hypot(released.x-resumed.x,released.y-resumed.y)<4,'Released input remained stuck after resume');
+    report.resumeMovementPixels = resumeMovement;
+    check('Real focus loss pauses; explicit resume suppresses held dodge and released input stops');
 
     const dashStart = cyanPosition(await canvas.screenshot());
     await page.keyboard.down('d'); await page.keyboard.press('Space'); await page.waitForTimeout(200); await page.keyboard.up('d');

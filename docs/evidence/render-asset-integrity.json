@@ -1,0 +1,68 @@
+{
+  "Url": "https://outpost-pc-preview.onrender.com/",
+  "CheckedAtUtc": "2026-10-20T21:20:34.9418660Z",
+  "Build": {
+    "unityVersion": "6000.3.26f1",
+    "version": "0.0.1",
+    "buildId": "9ff7e4636be6451f87db403722acba0b",
+    "sourceCommit": "a9fc7f2ab23c1f526da32102d2ce0774590d543b",
+    "timestampUtc": "2026-10-20T21:08:02.2320077Z",
+    "milestone": "Phase 0 foundation; primitive placeholder art; combat pending"
+  },
+  "Files": [
+    {
+      "Path": "build-info.json",
+      "Status": 200,
+      "Bytes": 310,
+      "SHA256": "D268FF27C03A493B163A14D57091E0808717E921CD5E2AD9FC46CE5A14D8EFAC",
+      "ContentType": "application/json",
+      "ContentEncoding": "",
+      "MatchesTestedExport": true
+    },
+    {
+      "Path": "index.html",
+      "Status": 200,
+      "Bytes": 4452,
+      "SHA256": "A9FBB7369CC80BCCE28D00048F8B633B593A1FFB405EA20BB0498089AEEF54B7",
+      "ContentType": "text/html; charset=utf-8",
+      "ContentEncoding": "",
+      "MatchesTestedExport": true
+    },
+    {
+      "Path": "Build/WebPreview.data.unityweb",
+      "Status": 200,
+      "Bytes": 2776367,
+      "SHA256": "F9473615144D84821D9A86439189F3A324851C7A0A548E36C53D6F6EBA3F8CD5",
+      "ContentType": "binary/octet-stream",
+      "ContentEncoding": "",
+      "MatchesTestedExport": true
+    },
+    {
+      "Path": "Build/WebPreview.framework.js.unityweb",
+      "Status": 200,
+      "Bytes": 88382,
+      "SHA256": "BE8266289520171C802ACACFEEBCED9230B75881F949DDEDF5DBAA4450393A36",
+      "ContentType": "binary/octet-stream",
+      "ContentEncoding": "",
+      "MatchesTestedExport": true
+    },
+    {
+      "Path": "Build/WebPreview.loader.js",
+      "Status": 200,
+      "Bytes": 47867,
+      "SHA256": "16967ECF7095912B0B73C9402D95804AE0EA696C441F5E216CEF62C3F4E54976",
+      "ContentType": "application/javascript",
+      "ContentEncoding": "",
+      "MatchesTestedExport": true
+    },
+    {
+      "Path": "Build/WebPreview.wasm.unityweb",
+      "Status": 200,
+      "Bytes": 10828572,
+      "SHA256": "55B0D49A0BE7A9B86E95C504264C11AFB509DD4445C1B27F4BBEC0D91DEAC31D",
+      "ContentType": "binary/octet-stream",
+      "ContentEncoding": "",
+      "MatchesTestedExport": true
+    }
+  ]
+}

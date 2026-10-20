@@ -1,26 +1,23 @@
 # Project Outpost
 
-Initiated from the supplied wave shooter blueprint on October 20, 2026.
+**Phase 0 passed on October 20, 2026.** Play the verified foundation at [outpost-pc-preview.onrender.com](https://outpost-pc-preview.onrender.com). Source is in the private [KaiAnoki/project-outpost](https://github.com/KaiAnoki/project-outpost) repository.
 
-This is a **Phase 0 Unity source foundation**, not a built or verified game. It includes serialized Bootstrap, Home, and Arena01 scene entries; original primitive arena geometry; keyboard movement, mouse facing, dodge, collision, camera follow, pause and focus handling; tests; a Web template; and export tooling. Combat, enemies, weapons, ten waves, boss, results, and persistent progression are pending.
+The real Unity project boots through Bootstrap and Home into Arena01. It provides WASD movement, independent mouse aim, collision, dodge, camera follow, pause, focus handling and return Home. All art is original primitive placeholder geometry. Combat, enemies, waves, progression, mobile controls and LAN play are pending. Phase 1 has not started.
 
-## Open the project
+The actual Unity suites passed **4 edit-mode and 7 play-mode tests**. The exported game passed **10 browser checks in each of Chrome and Edge, both locally and on Render: 40 checks total**. Six files downloaded from Render matched the tested export's SHA-256 hashes. See [acceptance evidence](docs/PHASE0_ACCEPTANCE.md), [validation output](docs/VALIDATION.txt), and [status](docs/STATUS.md).
 
-1. Install Unity Hub and **Unity 6000.3.26f1** with **Web Build Support**. Activate the appropriate Unity license in Hub.
-2. In Hub, choose Add project from disk and select this folder, which contains `Assets`, `Packages`, and `ProjectSettings`.
-3. Let Unity import packages and compile scripts. The editor setup generates the URP renderer, pipeline, and shader palette on first import. Use **Outpost > Prepare Foundation** to retry it if needed.
-4. Open `Assets/_Project/Scenes/Bootstrap.unity` and enter Play mode.
-5. Choose **Enter foundation arena**. Use WASD to move, the mouse to face, Space to dodge while moving, and Escape to pause. Cover and walls are collision test geometry.
+## Open and play
 
-Unity Hub, the pinned editor, and Web Build Support are now installed on this computer. The actual editor launch fails at license activation with exit 198, before package resolution or project import. All Unity-dependent project behavior still needs verification. Do not interpret the supplied scene files as editor-tested scenes.
+1. Install Unity Hub and **Unity 6000.3.26f1 with Web Build Support**. An eligible active Unity license is required. These are installed and working on the development PC.
+2. Add this folder in Hub and allow import. Package pins and the resolved dependency graph are committed in `Packages`.
+3. Open `Assets/_Project/Scenes/Bootstrap.unity` and enter Play mode.
+4. Choose **Enter foundation arena**. WASD moves, mouse aims, Space while moving dodges, and Escape pauses. Exit arena asks for confirmation before returning Home.
 
-Update: licensing has since resolved, Unity Prepare exits 0, and the actual edit-mode and play-mode suites pass 4/4 and 7/7. Web and deployment verification are in progress. Current evidence takes precedence over the historical initiation notes below.
+Actual resolved versions: URP **17.3.0**, Input System **1.20.1**, Test Framework **1.6.0**. If import reproduces the observed Burst `zlib: incorrect data check`, close Unity, run `./BuildScripts/Recover-BurstCache.ps1`, and retry. It verifies the official bundled archive hash and extracts only into this project's generated cache.
 
-If this editor reports the observed Burst `zlib: incorrect data check` during import, close Unity and run `./BuildScripts/Recover-BurstCache.ps1`, then retry Prepare. The recovery script verifies the bundled official archive's SHA-1 and extracts only into this project's generated cache. It does not alter the engine or shared caches.
+## Reproduce checks and build
 
-## Checks that run without Unity
-
-From this project directory in PowerShell, with Node.js and PowerShell 7 installed:
+Run from this folder in PowerShell 7 with Node.js. Close the editor before batch operations against this project.
 
 ```powershell
 ./BuildScripts/Test-Core.ps1
@@ -29,42 +26,40 @@ From this project directory in PowerShell, with Node.js and PowerShell 7 install
 ./BuildScripts/Test-Toolchain.ps1
 node --test BuildScripts/export-validation.test.mjs
 node BuildScripts/check-source.mjs
-```
-
-The first command compiles and tests the actual pure C# dodge clock using PowerShell's .NET runtime. The syntax check parses C# using PowerShell's bundled Roslyn compiler. The Node commands test the export validator using temporary fixture files, then check source metadata, scene references, and JSON. None proves that the Unity game compiles or runs.
-
-`node BuildScripts/finalize-source.mjs` recreates missing foundation files and metadata without overwriting existing files. It is intended for source repair, not for rebuilding scenes edited in Unity.
-
-## Unity checks and Web export
-
-Close the editor before running batch commands against the same project:
-
-```powershell
 ./BuildScripts/Invoke-Unity.ps1 -Action Prepare
 ./BuildScripts/Invoke-Unity.ps1 -Action EditMode
 ./BuildScripts/Invoke-Unity.ps1 -Action PlayMode
+$env:OUTPOST_SOURCE_COMMIT = git rev-parse HEAD
 ./BuildScripts/Invoke-Unity.ps1 -Action Web
 node BuildScripts/serve-preview.mjs
 ```
 
-Use `-UnityPath 'D:/your/editor/Unity.exe'` on each Unity command if installed elsewhere. Logs and NUnit XML go to `TestResults`. The Web command requires the Web module and emits `WebPreview/index.html`, `Build`, and `build-info.json`. The local server listens only at `http://127.0.0.1:8080`; stop it with Ctrl+C. Never open the export using `file://`.
+Use `-UnityPath` if the pinned editor is installed elsewhere. Logs and NUnit XML go to `TestResults`; reviewed copies are under `docs/evidence`. Web output goes to ignored `WebPreview`, served at `http://127.0.0.1:8080`. Stop the server with Ctrl+C. Use HTTP, not a file URL.
 
-Once the source is in Git, set `$env:OUTPOST_SOURCE_COMMIT = git rev-parse HEAD` before export. An export without that value is visibly stamped `unversioned-local-source`. The build ID and UTC time are generated only after Unity reports a successful export.
+In another terminal, install harness dependencies with `npm ci --ignore-scripts` if needed, then run:
 
-The Web template has a loading bar, load-error display, fullscreen control, desktop controls hint, and build stamp. Gzip with Unity decompression fallback is configured. `.unityweb` files must be served as ordinary binary files without an incorrect `Content-Encoding` header. Browser load, console, focus, and graphics checks remain required.
+```powershell
+$env:OUTPOST_EXPECTED_BUILD_ID = (Get-Content WebPreview/build-info.json -Raw | ConvertFrom-Json).buildId
+$env:OUTPOST_BROWSER_EVIDENCE = 'TestResults/browser-local'
+node BuildScripts/check-browser.mjs http://127.0.0.1:8080
+$env:OUTPOST_BROWSER_EVIDENCE = 'TestResults/browser-render'
+node BuildScripts/check-browser.mjs https://outpost-pc-preview.onrender.com
+```
 
-## Render handoff
+The harness launches installed Chrome and Edge with real windows. It measures the rendered pilot and minimizes/restores the actual window for focus testing. Keep the test windows available. Source-syntax and fixture-validator checks supplement actual Unity and browser execution.
 
-The private repository is [KaiAnoki/project-outpost](https://github.com/KaiAnoki/project-outpost). The user authorized Render's My Workspace, and existing services were inspected. No Outpost service or public deployment has been created because no real Web export exists yet.
+## Publish and package
 
-`render.yaml` is a static-site deployment template. It validates prebuilt output and does not compile Unity. After the real export passes local browser testing, put this source and `WebPreview` on the intended preview branch. `WebPreview` is ignored in the source tree, so explicitly include it on that branch. Match the intended existing service rather than duplicating it. Automatic deploys are off in the template.
+Existing Render Static Site `outpost-pc-preview` in authorized **My Workspace** serves branch `web-preview`, path `WebPreview`. Its build command only validates prebuilt output: `node BuildScripts/validate-export.mjs`. Automatic deploys are off. No gameplay backend, database or paid service was added.
 
-Run `node BuildScripts/validate-export.mjs` before publishing. It deliberately fails when no export exists. Its checks establish file layout only, not the validity of WebAssembly or a passing game run.
+After committing source and passing local checks, `./BuildScripts/Publish-Preview.ps1` pushes a preview snapshot using an isolated Git index. It refuses to publish changed game source against an older tested binary. Deploy to the existing service, then rerun remote checks. `render.yaml` documents configuration; suggested cache headers there are not proof of applied service headers. Actual observed headers are in the evidence receipts.
 
-## Current gate
+Current build: `9ff7e4636be6451f87db403722acba0b`; Unity source: `a9fc7f2ab23c1f526da32102d2ce0774590d543b`; UTC timestamp: `2026-10-20T21:08:02.2320077Z`. Later commits add tests and evidence without changing deployed game source. The prebuilt export is on `web-preview`; `main` holds source and evidence.
 
-The installed editor requires the user to sign in to Unity Hub and activate an eligible license. The actual Prepare command exits 198 for that reason. Unity project import, edit-mode tests, play-mode tests, a local Web run, Render deployment, and browser performance measurements have **not run**. Phase 0 has not passed. Phase 1 begins after that foundation works; Phase 2 precedes mobile and LAN work.
+Package complete source and evidence using a new filename:
 
-See `docs/STATUS.md`, `docs/PHASE0_ACCEPTANCE.md`, and `docs/VALIDATION.txt` for current evidence. The original contract remains in `docs/WAVE_SHOOTER_BLUEPRINT.md`.
+```powershell
+./BuildScripts/Package-Source.ps1 -OutputPath 'C:/your/output/ProjectOutpost-phase0-source.zip'
+```
 
-To create a source ZIP, run `./BuildScripts/Package-Source.ps1 -OutputPath 'C:/your/output/ProjectOutpost-source.zip'` with a new output filename. It excludes Git history, ignored caches, and raw local logs, then verifies every archived source file against its SHA-256 hash.
+The packager excludes Git history, caches and the Web export, then verifies every archived file using SHA-256. The original [blueprint](docs/WAVE_SHOOTER_BLUEPRINT.md) is preserved; the current user request limits this delivery to Phase 0 despite the broader assignment quoted inside it.

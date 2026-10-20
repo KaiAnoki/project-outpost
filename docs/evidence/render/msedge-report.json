@@ -1,0 +1,132 @@
+{
+  "channel": "msedge",
+  "url": "https://outpost-pc-preview.onrender.com",
+  "headless": false,
+  "startedUtc": "2026-10-20T21:28:15.401Z",
+  "checks": [
+    "Unity Web loads and Home renders at 1366x768",
+    "Home launches Arena01 and held keyboard input moves the rendered pilot",
+    "Escape pauses and movement does not advance the paused simulation",
+    "Real focus loss pauses; explicit resume suppresses held dodge and released input stops",
+    "Dodge moves the pilot and cannot immediately repeat",
+    "Arena wall stops sustained movement",
+    "Return Home and two additional arena/replay transitions remain functional",
+    "WASD works and layout remains landscape and usable at 1920x1080",
+    "Fullscreen control activates the browser Fullscreen API",
+    "No page exceptions, failed requests, HTTP asset errors or console errors"
+  ],
+  "console": [
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "responses": [
+    {
+      "url": "https://outpost-pc-preview.onrender.com/",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "encoding": "br"
+    },
+    {
+      "url": "https://outpost-pc-preview.onrender.com/build-info.json",
+      "status": 200,
+      "type": "application/json",
+      "encoding": "br"
+    },
+    {
+      "url": "https://outpost-pc-preview.onrender.com/Build/WebPreview.loader.js",
+      "status": 200,
+      "type": "application/javascript",
+      "encoding": "br"
+    },
+    {
+      "url": "https://outpost-pc-preview.onrender.com/Build/WebPreview.wasm.unityweb",
+      "status": 200,
+      "type": "binary/octet-stream",
+      "encoding": null
+    },
+    {
+      "url": "https://outpost-pc-preview.onrender.com/Build/WebPreview.data.unityweb",
+      "status": 200,
+      "type": "binary/octet-stream",
+      "encoding": null
+    },
+    {
+      "url": "https://outpost-pc-preview.onrender.com/Build/WebPreview.framework.js.unityweb",
+      "status": 200,
+      "type": "binary/octet-stream",
+      "encoding": null
+    }
+  ],
+  "browserVersion": "155.0.4283.62",
+  "loadMilliseconds": 3834,
+  "build": {
+    "unityVersion": "6000.3.26f1",
+    "version": "0.0.1",
+    "buildId": "9ff7e4636be6451f87db403722acba0b",
+    "sourceCommit": "a9fc7f2ab23c1f526da32102d2ce0774590d543b",
+    "timestampUtc": "2026-10-20T21:08:02.2320077Z",
+    "milestone": "Phase 0 foundation; primitive placeholder art; combat pending"
+  },
+  "rightMovementPixels": 69.98184080297483,
+  "focusWhileMinimized": false,
+  "resumeMovementPixels": 58.01465472089075,
+  "dodgeMovementPixels": 124.96115503891883,
+  "resourceTiming": [
+    {
+      "name": "https://outpost-pc-preview.onrender.com/Build/WebPreview.loader.js",
+      "duration": 32.30000000074506,
+      "encodedBodySize": 16896,
+      "transferSize": 17196
+    },
+    {
+      "name": "https://outpost-pc-preview.onrender.com/build-info.json",
+      "duration": 30.300000000745058,
+      "encodedBodySize": 216,
+      "transferSize": 516
+    },
+    {
+      "name": "https://outpost-pc-preview.onrender.com/Build/WebPreview.framework.js.unityweb",
+      "duration": 38.80000000074506,
+      "encodedBodySize": 88382,
+      "transferSize": 88682
+    },
+    {
+      "name": "https://outpost-pc-preview.onrender.com/Build/WebPreview.wasm.unityweb",
+      "duration": 505.19999999925494,
+      "encodedBodySize": 10828572,
+      "transferSize": 10828872
+    },
+    {
+      "name": "https://outpost-pc-preview.onrender.com/Build/WebPreview.data.unityweb",
+      "duration": 137.80000000074506,
+      "encodedBodySize": 2776367,
+      "transferSize": 2776667
+    }
+  ],
+  "result": "Passed",
+  "finishedUtc": "2026-10-20T21:28:36.886Z"
+}
