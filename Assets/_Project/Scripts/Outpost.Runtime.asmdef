@@ -1,0 +1,6 @@
+{
+  "name": "Outpost.Runtime",
+  "rootNamespace": "Outpost",
+  "references": ["Unity.InputSystem", "Unity.RenderPipelines.Universal.Runtime"],
+  "autoReferenced": true
+}

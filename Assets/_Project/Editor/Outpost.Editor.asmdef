@@ -1,0 +1,5 @@
+{
+  "name": "Outpost.Editor",
+  "references": ["Outpost.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
+  "includePlatforms": ["Editor"]
+}

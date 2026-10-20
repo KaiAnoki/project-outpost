@@ -1,0 +1,17 @@
+# Deployment template only. No service has been created.
+# Publish this source plus a verified prebuilt WebPreview export on a preview branch.
+# Check the intended existing service and workspace before using this name.
+services:
+  - type: web
+    runtime: static
+    name: outpost-pc-preview
+    buildCommand: node BuildScripts/validate-export.mjs
+    staticPublishPath: WebPreview
+    autoDeployTrigger: off
+    headers:
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /build-info.json
+        name: Cache-Control
+        value: no-store

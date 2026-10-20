@@ -1,0 +1,6 @@
+{
+  "name": "Outpost.EditModeTests",
+  "references": ["Outpost.Runtime"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Outpost.PlayModeTests",
+  "references": ["Outpost.Runtime"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}
