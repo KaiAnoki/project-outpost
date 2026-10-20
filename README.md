@@ -12,7 +12,7 @@ This is a **Phase 0 Unity source foundation**, not a built or verified game. It 
 4. Open `Assets/_Project/Scenes/Bootstrap.unity` and enter Play mode.
 5. Choose **Enter foundation arena**. Use WASD to move, the mouse to face, Space to dodge while moving, and Escape to pause. Cover and walls are collision test geometry.
 
-All Unity-dependent behavior still needs verification in the installed editor. Package pins are explicit, but package resolution has not run on this computer. Do not interpret the supplied scene files as editor-tested scenes.
+Unity Hub, the pinned editor, and Web Build Support are now installed on this computer. The actual editor launch fails at license activation with exit 198, before package resolution or project import. All Unity-dependent project behavior still needs verification. Do not interpret the supplied scene files as editor-tested scenes.
 
 ## Checks that run without Unity
 
@@ -21,6 +21,8 @@ From this project directory in PowerShell, with Node.js and PowerShell 7 install
 ```powershell
 ./BuildScripts/Test-Core.ps1
 ./BuildScripts/Test-SourceSyntax.ps1
+./BuildScripts/Test-ProcessRunner.ps1
+./BuildScripts/Test-Toolchain.ps1
 node --test BuildScripts/export-validation.test.mjs
 node BuildScripts/check-source.mjs
 ```
@@ -49,7 +51,7 @@ The Web template has a loading bar, load-error display, fullscreen control, desk
 
 ## Render handoff
 
-Render account access was confirmed through workspace discovery. No workspace was selected or modified. No service, repository, or public deployment was created.
+The private repository is [KaiAnoki/project-outpost](https://github.com/KaiAnoki/project-outpost). The user authorized Render's My Workspace, and existing services were inspected. No Outpost service or public deployment has been created because no real Web export exists yet.
 
 `render.yaml` is a static-site deployment template. It validates prebuilt output and does not compile Unity. After the real export passes local browser testing, put this source and `WebPreview` on the intended preview branch. `WebPreview` is ignored in the source tree, so explicitly include it on that branch. Match the intended existing service rather than duplicating it. Automatic deploys are off in the template.
 
@@ -57,6 +59,8 @@ Run `node BuildScripts/validate-export.mjs` before publishing. It deliberately f
 
 ## Current gate
 
-Unity Hub, Unity Editor, Web Build Support, and an activated Unity build environment were not available during initiation. Unity import, edit-mode tests, play-mode tests, a local Web run, Render deployment, and browser performance measurements have **not run**. Phase 0 has not passed. Phase 1 begins after that foundation works; Phase 2 precedes mobile and LAN work.
+The installed editor requires the user to sign in to Unity Hub and activate an eligible license. The actual Prepare command exits 198 for that reason. Unity project import, edit-mode tests, play-mode tests, a local Web run, Render deployment, and browser performance measurements have **not run**. Phase 0 has not passed. Phase 1 begins after that foundation works; Phase 2 precedes mobile and LAN work.
 
-See `docs/STATUS.md` for observed checks, `docs/IMPLEMENTATION_PLAN.md` for the initiation plan, and `docs/WAVE_SHOOTER_BLUEPRINT.md` for the original design contract.
+See `docs/STATUS.md`, `docs/PHASE0_ACCEPTANCE.md`, and `docs/VALIDATION.txt` for current evidence. The original contract remains in `docs/WAVE_SHOOTER_BLUEPRINT.md`.
+
+To create a source ZIP, run `./BuildScripts/Package-Source.ps1 -OutputPath 'C:/your/output/ProjectOutpost-source.zip'` with a new output filename. It excludes Git history, ignored caches, and raw local logs, then verifies every archived source file against its SHA-256 hash.

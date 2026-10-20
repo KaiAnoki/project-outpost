@@ -3,6 +3,7 @@ param(
     [string]$UnityPath = 'C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Unity.exe'
 )
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'Invoke-CheckedProcess.ps1')
 $projectRoot = Split-Path $PSScriptRoot -Parent
 if (-not (Test-Path -LiteralPath $UnityPath -PathType Leaf)) {
     throw "Unity 6000.3.26f1 is required and was not found at $UnityPath. Install it with Web Build Support in Unity Hub, or provide -UnityPath."
@@ -13,6 +14,10 @@ if ($Action -eq 'Web') {
 }
 $resultDirectory = Join-Path $projectRoot 'TestResults'
 New-Item -ItemType Directory -Path $resultDirectory -Force | Out-Null
+if ($Action -in @('EditMode', 'PlayMode')) {
+    $previousResult = Join-Path $resultDirectory "$Action.xml"
+    if (Test-Path -LiteralPath $previousResult) { Remove-Item -LiteralPath $previousResult }
+}
 $unityArguments = @('-batchmode', '-nographics', '-projectPath', $projectRoot,
     '-logFile', (Join-Path $resultDirectory "$Action.log"))
 switch ($Action) {
@@ -23,8 +28,8 @@ switch ($Action) {
 $previousLocation = Get-Location
 try {
     Set-Location -LiteralPath $projectRoot
-    & $UnityPath @unityArguments
-    if ($LASTEXITCODE -ne 0) { throw "Unity $Action failed with exit code $LASTEXITCODE. See TestResults/$Action.log." }
+    $unityExitCode = Invoke-CheckedProcess -FilePath $UnityPath -ArgumentList $unityArguments -WorkingDirectory $projectRoot
+    if ($unityExitCode -ne 0) { throw "Unity $Action failed with exit code $unityExitCode. See TestResults/$Action.log." }
     if ($Action -in @('EditMode', 'PlayMode')) {
         $resultPath = Join-Path $resultDirectory "$Action.xml"
         if (-not (Test-Path -LiteralPath $resultPath)) { throw 'Unity did not produce a test result file.' }

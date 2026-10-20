@@ -11,3 +11,4 @@
 *.slnx
 .vs/
 .idea/
+node_modules/

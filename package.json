@@ -1,0 +1,13 @@
+{
+  "name": "project-outpost-web-verification",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "test": "node --test BuildScripts/export-validation.test.mjs",
+    "test:browser": "node BuildScripts/check-browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "pngjs": "7.0.0"
+  }
+}

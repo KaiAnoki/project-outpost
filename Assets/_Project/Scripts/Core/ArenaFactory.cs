@@ -60,6 +60,9 @@ namespace Outpost.Core
             light.shadows = LightShadows.Soft;
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight = new Color(0.35f, 0.43f, 0.53f);
+            // Primitive transforms are authored at runtime. Make collider poses current before
+            // the first CharacterController sweep, including when starting from a paused scene.
+            Physics.SyncTransforms();
             return player;
         }
 

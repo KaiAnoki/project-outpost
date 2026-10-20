@@ -11,6 +11,14 @@ namespace Outpost.Tests
 {
     public sealed class FoundationSceneTests
     {
+        [UnityTearDown]
+        public IEnumerator ReturnToHome()
+        {
+            SceneManager.LoadScene("Home");
+            yield return null;
+            Time.timeScale = 1;
+        }
+
         [UnityTest]
         public IEnumerator BootstrapArrivesAtHome()
         {
@@ -57,6 +65,78 @@ namespace Outpost.Tests
             Assert.That(player.transform.position.x, Is.LessThan(17));
             SceneManager.LoadScene("Home");
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator MovementAndAimRemainIndependent()
+        {
+            SceneManager.LoadScene("Arena01");
+            yield return null;
+            yield return null;
+            Object.FindFirstObjectByType<FoundationSession>().enabled = false;
+            var player = Object.FindFirstObjectByType<PlayerController>();
+            player.Simulate(new PlayerCommand(Vector2.right, Vector3.forward * 20, false, false), 0.1f, 0);
+            Assert.That(player.transform.position.x, Is.GreaterThan(0.45f));
+            Assert.That(player.transform.forward.z, Is.GreaterThan(0.99f));
+        }
+
+        [UnityTest]
+        public IEnumerator DodgeDistanceIsStableAtThirtySixtyAnd144FramesPerSecond()
+        {
+            foreach (var rate in new[] { 30, 60, 144 })
+            {
+                SceneManager.LoadScene("Arena01");
+                yield return null;
+                yield return null;
+                Object.FindFirstObjectByType<FoundationSession>().enabled = false;
+                var player = Object.FindFirstObjectByType<PlayerController>();
+                var config = Resources.Load<PlayerConfig>("PlayerConfig");
+                double elapsed = 0;
+                while (elapsed < config.DodgeDuration)
+                {
+                    var step = (float)System.Math.Min(1.0 / rate, config.DodgeDuration - elapsed);
+                    player.Simulate(new PlayerCommand(Vector2.right, Vector3.right * 20, elapsed == 0, false), step, elapsed);
+                    elapsed += step;
+                }
+                Assert.That(player.transform.position.x, Is.EqualTo(config.DodgeDistance).Within(0.03f), "Frame rate: " + rate);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator DodgeStopsAtCover()
+        {
+            SceneManager.LoadScene("Arena01");
+            yield return null;
+            yield return null;
+            Object.FindFirstObjectByType<FoundationSession>().enabled = false;
+            var player = Object.FindFirstObjectByType<PlayerController>();
+            var controller = player.GetComponent<CharacterController>();
+            controller.enabled = false;
+            player.transform.position = new Vector3(3, 0, -6);
+            controller.enabled = true;
+            Physics.SyncTransforms();
+            player.Simulate(new PlayerCommand(Vector2.right, Vector3.right * 20, true, false), 0.18f, 0);
+            Assert.That(player.transform.position.x, Is.InRange(3.1f, 5.2f));
+        }
+
+        [UnityTest]
+        public IEnumerator RepeatedTransitionsDoNotAccumulateSceneObjects()
+        {
+            for (var run = 0; run < 3; run++)
+            {
+                SceneManager.LoadScene("Arena01");
+                yield return null;
+                yield return null;
+                Assert.That(Object.FindObjectsByType<PlayerController>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+                Assert.That(Object.FindObjectsByType<Camera>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+                Assert.That(Object.FindObjectsByType<Outpost.UI.FoundationHud>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+                SceneManager.LoadScene("Home");
+                yield return null;
+                yield return null;
+                Assert.That(Object.FindObjectsByType<PlayerController>(FindObjectsSortMode.None).Length, Is.Zero);
+                Assert.That(Object.FindObjectsByType<Camera>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+            }
+            LogAssert.NoUnexpectedReceived();
         }
     }
 }
