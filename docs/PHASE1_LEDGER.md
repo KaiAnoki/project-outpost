@@ -12,3 +12,7 @@ Ruling: manual reload uses R in addition to automatic empty-magazine reload. Thi
 
 Task review fixed two runtime defects with observed RED/GREEN Unity tests: projectile initial overlaps and navigation to a legal pilot position inside the inflated navigation clearance. Sweeps now start at the pilot center and check initial overlaps; blocked grid destinations resolve to the nearest walkable cell. PlayMode 19/19 passed, EditMode 23/23 passed, no skipped tests.
 Task 4: preparing first actual Phase 1 Web export; local and deployed runtime acceptance remain pending.
+
+Task 4: actual Unity Web export b88087a8456c455baa95ae6435a4148b succeeded from f2923d417a02e0fbd720e99bfeac1b9270969f9c. Chrome155.0.8059.85 and Edge155.0.4283.62 each passed11 local checks, including genuine enemy-caused defeat/restart and held-fire focus safety. No final failed requests or console/page errors.
+A recurring Edge fallback-compression request abort was reproduced with CDP, then eliminated by correct native gzip/MIME HTTP headers for the same bytes. Diagnostic records are retained. The local server now verifies gzip magic and supplies correct Content-Encoding and the underlying wasm/js MIME type. Unity fallback remains enabled for compatible static hosts.
+Task 5: publishing verified export to the existing authorized static service; remote full mission checks remain pending.

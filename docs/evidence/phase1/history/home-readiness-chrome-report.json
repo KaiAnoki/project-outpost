@@ -1,0 +1,94 @@
+{
+  "channel": "chrome",
+  "url": "http://127.0.0.1:8080",
+  "startedUtc": "2026-10-20T22:27:38.202Z",
+  "checks": [
+    "Real Phase 1 Unity Web build loads at 1366x768"
+  ],
+  "console": [
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.wasm.unityweb",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:8080/",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "encoding": null
+    },
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.loader.js",
+      "status": 200,
+      "type": "application/javascript",
+      "encoding": null
+    },
+    {
+      "url": "http://127.0.0.1:8080/build-info.json",
+      "status": 200,
+      "type": "application/json",
+      "encoding": null
+    },
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.framework.js.unityweb",
+      "status": 200,
+      "type": "application/octet-stream",
+      "encoding": null
+    },
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.wasm.unityweb",
+      "status": 200,
+      "type": "application/octet-stream",
+      "encoding": null
+    },
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.data.unityweb",
+      "status": 200,
+      "type": "application/octet-stream",
+      "encoding": null
+    }
+  ],
+  "playthroughs": [],
+  "performance": [],
+  "browserVersion": "155.0.8059.85",
+  "build": {
+    "unityVersion": "6000.3.26f1",
+    "version": "0.1.0",
+    "buildId": "b88087a8456c455baa95ae6435a4148b",
+    "sourceCommit": "f2923d417a02e0fbd720e99bfeac1b9270969f9c",
+    "timestampUtc": "2026-10-20T22:26:57.9822321Z",
+    "milestone": "Phase 1 ten-wave combat; original primitive placeholder art"
+  },
+  "result": "Failed",
+  "failure": "page.waitForFunction: Timeout 30000ms exceeded.\n    at arena (C:\\Users\\mwpup\\Documents\\Codex\\2026-10-20\\files-mentioned-by-the-user-wave\\outputs\\ProjectOutpost\\BuildScripts\\check-combat.mjs:26:36)\n    at C:\\Users\\mwpup\\Documents\\Codex\\2026-10-20\\files-mentioned-by-the-user-wave\\outputs\\ProjectOutpost\\BuildScripts\\check-combat.mjs:34:30",
+  "lastSnapshot": null,
+  "finishedUtc": "2026-10-20T22:28:11.060Z"
+}

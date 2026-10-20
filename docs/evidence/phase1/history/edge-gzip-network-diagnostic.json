@@ -1,0 +1,70 @@
+[
+  {
+    "event": "request",
+    "id": "2808.5",
+    "url": "http://127.0.0.1:8081/Build/WebPreview.wasm.unityweb",
+    "type": "Fetch",
+    "initiator": {
+      "type": "script",
+      "stack": {
+        "callFrames": [
+          {
+            "functionName": "b.fetchWithProgress",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:8081/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 11154
+          },
+          {
+            "functionName": "b.cachedFetch",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:8081/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 18280
+          },
+          {
+            "functionName": "A",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:8081/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 41366
+          },
+          {
+            "functionName": "T",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:8081/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 45236
+          },
+          {
+            "functionName": "",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:8081/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 47768
+          }
+        ]
+      }
+    }
+  },
+  {
+    "event": "response",
+    "id": "2808.5",
+    "status": 200,
+    "type": "application/wasm",
+    "headers": {
+      "Cache-Control": "no-store",
+      "Content-Encoding": "gzip",
+      "Content-Length": "10885262",
+      "Date": "Tue, 20 Oct 2026 22:32:28 GMT",
+      "Keep-Alive": "timeout=5",
+      "Content-Type": "application/wasm",
+      "Connection": "keep-alive"
+    }
+  },
+  {
+    "event": "finished",
+    "id": "2808.5",
+    "bytes": 10885472
+  }
+]

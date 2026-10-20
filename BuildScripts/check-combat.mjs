@@ -4,6 +4,7 @@ import {resolve,join} from 'node:path';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const {chromium}=require('playwright');
+const {PNG}=require('pngjs');
 const url=process.argv[2]||'http://127.0.0.1:8080';
 const output=resolve(process.env.OUTPOST_BROWSER_EVIDENCE||'TestResults/combat-browser');
 const channels=(process.env.OUTPOST_BROWSER_CHANNELS||'chrome,msedge').split(',');
@@ -22,13 +23,24 @@ for(const channel of channels){
  const wait=ms=>page.waitForTimeout(ms);
  const check=name=>{report.checks.push(name);console.log(`${channel}: PASS ${name}`);};
  const shot=name=>page.screenshot({path:join(output,`${channel}-${name}.png`),fullPage:true});
+ async function waitHome(){
+  const deadline=Date.now()+30000;
+  while(Date.now()<deadline){
+   const png=PNG.sync.read(await page.locator('canvas').screenshot());let cyan=0;
+   for(let y=Math.floor(png.height*.16);y<png.height*.25;y++)for(let x=Math.floor(png.width*.07);x<png.width*.9;x++){
+    const i=(y*png.width+x)*4;const [r,g,b]=png.data.subarray(i,i+3);if(r<155&&g>140&&b>170&&g>r*1.8)cyan++;
+   }
+   if(cyan>20)return;await wait(200);
+  }
+  throw new Error('Home did not render after Unity splash');
+ }
  async function click(x,y){const b=await page.locator('canvas').boundingBox();await page.mouse.click(b.x+x*b.width/1280,b.y+y*b.height/720);await wait(250);}
  async function arena(){await page.waitForFunction(()=>window.outpostSnapshot?.scene==='Arena01'&&window.outpostSnapshot?.health>0);await click(900,500);const s=await snapshot();if(s.paused){await page.keyboard.press('Escape');await wait(150);}}
  async function release(){for(const key of ['w','a','s','d','Space'])await page.keyboard.up(key);await page.mouse.up();}
  try{
   const start=Date.now();await page.goto(url,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>document.querySelector('#loading').style.display==='none',null,{timeout:180000});await wait(1400);
-  report.build=await(await context.request.get(new URL('build-info.json',url))).json();
+  await page.waitForFunction(()=>document.querySelector('#loading').style.display==='none',null,{timeout:180000});await waitHome();
+  report.build=await(await context.request.get(new URL('build-info.json',url).href)).json();
   if(process.env.OUTPOST_EXPECTED_BUILD_ID)assert.equal(report.build.buildId,process.env.OUTPOST_EXPECTED_BUILD_ID);
   assert.match(report.build.milestone,/Phase 1/);await shot('home-1366x768');check('Real Phase 1 Unity Web build loads at 1366x768');
   await click(320,441);await arena();report.loadMilliseconds=Date.now()-start;
@@ -62,7 +74,7 @@ for(const channel of channels){
   await release();const defeatStart=Date.now();
   while((s=await snapshot()).state!=='Defeat'){
    assert.ok(Date.now()-defeatStart<120000,'Enemies did not produce a real defeat');
-   if(s.paused){await page.keyboard.press('Escape');}
+   if(s.paused){await page.bringToFront();await page.keyboard.press('Escape');}
    await wait(250);
   }
   assert.equal(s.defeatEvents,1);assert.equal(s.health,0);await shot('defeat');report.defeat=s;
@@ -75,7 +87,7 @@ for(const channel of channels){
    while(true){
     s=await snapshot();assert.ok(Date.now()-started<900000,'Full mission exceeded 15 minutes');
     if(s.state==='Victory'||s.state==='Defeat')break;
-    if(s.paused){await page.keyboard.press('Escape');await wait(100);continue;}
+    if(s.paused){await release();pressed=new Set();mouseHeld=false;await page.bringToFront();await page.keyboard.press('Escape');await wait(200);continue;}
     if(s.wave!==lastWave){lastWave=s.wave;play.waves.push(lastWave);await shot(`run${run+1}-wave${lastWave}`);console.log(`${channel}: run ${run+1} wave ${s.wave}, HP ${s.health}, kills ${s.kills}`);}
     for(const enemy of s.enemies){seen.add(enemy.kind);known.set(enemy.id,enemy.kind);}
     const active=new Set(s.enemies.map(e=>e.id));if(previous&&s.kills>previous.kills){for(const e of previous.enemies)if(!active.has(e.id))killed[e.kind]=(killed[e.kind]||0)+1;}
@@ -90,8 +102,9 @@ for(const channel of channels){
     const targets=s.enemies.filter(e=>e.sx>20&&e.sx<1260&&e.sy>25&&e.sy<690).sort((a,b)=>Math.hypot(a.x-s.px,a.z-s.pz)-Math.hypot(b.x-s.px,b.z-s.pz));
     const target=targets[0];
     if(target){
-     b=await page.locator('canvas').boundingBox();await page.mouse.move(b.x+b.width*target.sx/1280,b.y+b.height*target.sy/720);
-     if(!mouseHeld){await page.mouse.down();mouseHeld=true;}
+     b=await page.locator('canvas').boundingBox();
+     if(!mouseHeld){await page.mouse.move(b.x+b.width*.5,b.y+b.height*.5);await page.mouse.down();mouseHeld=true;}
+     await page.mouse.move(b.x+b.width*target.sx/1280,b.y+b.height*target.sy/720);
      const distance=Math.hypot(target.x-s.px,target.z-s.pz);
      const desired=distance<5.5?'scatter-cannon':'pulse-rifle';
      if(s.weapon!==desired&&s.time-lastSwitch>1.2){await page.keyboard.press('q');lastSwitch=s.time;}

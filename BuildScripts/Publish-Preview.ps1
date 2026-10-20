@@ -33,7 +33,7 @@ try {
     $previousPreview = & git -C $projectRoot show-ref --verify --hash "refs/heads/$PreviewBranch" 2>$null
     $parents = @('-p', $sourceHead)
     if ($previousPreview -and $previousPreview -ne $sourceHead) { $parents += @('-p', $previousPreview.Trim()) }
-    $commit = (& git -C $projectRoot -c user.name=Codex -c user.email=codex@localhost commit-tree $tree @parents -m "Publish verified Phase 0 Web build $($stamp.buildId)").Trim()
+    $commit = (& git -C $projectRoot -c user.name=Codex -c user.email=codex@localhost commit-tree $tree @parents -m "Publish verified Unity Web build $($stamp.buildId)").Trim()
     if ($LASTEXITCODE -ne 0) { throw 'Could not create the preview commit.' }
     $expectedOld = if ($previousPreview) { $previousPreview.Trim() } else { '0000000000000000000000000000000000000000' }
     & git -C $projectRoot update-ref "refs/heads/$PreviewBranch" $commit $expectedOld

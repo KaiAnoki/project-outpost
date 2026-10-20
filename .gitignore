@@ -13,3 +13,5 @@
 .idea/
 node_modules/
 /Assets/Resources/PerformanceTestRun*
+# Unity performance-test framework creates this temporary Resources folder.
+/Assets/Resources.meta

@@ -1,0 +1,72 @@
+[
+  {
+    "event": "request",
+    "id": "23604.5",
+    "url": "http://127.0.0.1:8080/Build/WebPreview.wasm.unityweb",
+    "type": "Fetch",
+    "initiator": {
+      "type": "script",
+      "stack": {
+        "callFrames": [
+          {
+            "functionName": "b.fetchWithProgress",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:8080/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 11154
+          },
+          {
+            "functionName": "b.cachedFetch",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:8080/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 18280
+          },
+          {
+            "functionName": "A",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:8080/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 41366
+          },
+          {
+            "functionName": "T",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:8080/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 45236
+          },
+          {
+            "functionName": "",
+            "scriptId": "5",
+            "url": "http://127.0.0.1:8080/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 47768
+          }
+        ]
+      }
+    }
+  },
+  {
+    "event": "response",
+    "id": "23604.5",
+    "status": 200,
+    "type": "application/octet-stream",
+    "headers": {
+      "Cache-Control": "no-store",
+      "Content-Length": "10885262",
+      "Keep-Alive": "timeout=5",
+      "Date": "Tue, 20 Oct 2026 22:31:19 GMT",
+      "Content-Type": "application/octet-stream",
+      "Connection": "keep-alive"
+    }
+  },
+  {
+    "event": "failure",
+    "requestId": "23604.5",
+    "timestamp": 33813.200431,
+    "type": "Fetch",
+    "errorText": "net::ERR_ABORTED",
+    "canceled": true
+  }
+]

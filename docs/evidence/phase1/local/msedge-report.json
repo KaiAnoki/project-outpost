@@ -1,0 +1,140 @@
+{
+  "channel": "msedge",
+  "url": "http://127.0.0.1:8080",
+  "startedUtc": "2026-10-20T22:33:38.628Z",
+  "checks": [
+    "Real Phase 1 Unity Web build loads at 1366x768",
+    "Home launches live arena with health, wave and weapon HUD",
+    "WASD movement remains independent of actual mouse aim",
+    "Both weapons fire, manual reload completes and Q switches weapons",
+    "Pause freezes movement, firing and simulation",
+    "Actual focus loss pauses and held fire cannot restart on resume",
+    "HUD and page fit 1920x1080 without overflow",
+    "Fullscreen control works",
+    "Confirmed return Home and fresh mission transition work",
+    "Enemy attacks produce defeat once and Restart resets mission state",
+    "No console errors, page exceptions, failed requests or HTTP asset errors"
+  ],
+  "console": [
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:8080/",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "encoding": null
+    },
+    {
+      "url": "http://127.0.0.1:8080/build-info.json",
+      "status": 200,
+      "type": "application/json",
+      "encoding": null
+    },
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.loader.js",
+      "status": 200,
+      "type": "application/javascript",
+      "encoding": null
+    },
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.framework.js.unityweb",
+      "status": 200,
+      "type": "application/javascript",
+      "encoding": "gzip"
+    },
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.wasm.unityweb",
+      "status": 200,
+      "type": "application/wasm",
+      "encoding": "gzip"
+    },
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.data.unityweb",
+      "status": 200,
+      "type": "application/octet-stream",
+      "encoding": "gzip"
+    }
+  ],
+  "playthroughs": [],
+  "performance": [],
+  "browserVersion": "155.0.4283.62",
+  "build": {
+    "unityVersion": "6000.3.26f1",
+    "version": "0.1.0",
+    "buildId": "b88087a8456c455baa95ae6435a4148b",
+    "sourceCommit": "f2923d417a02e0fbd720e99bfeac1b9270969f9c",
+    "timestampUtc": "2026-10-20T22:26:57.9822321Z",
+    "milestone": "Phase 1 ten-wave combat; original primitive placeholder art"
+  },
+  "loadMilliseconds": 3618,
+  "defeat": {
+    "scene": "Arena01",
+    "state": "Defeat",
+    "weapon": "pulse-rifle",
+    "paused": false,
+    "reloading": false,
+    "overdriveActive": false,
+    "bossEnraged": false,
+    "wave": 1,
+    "cleared": 0,
+    "alive": 8,
+    "pending": 0,
+    "kills": 0,
+    "ammo": 30,
+    "shots": 0,
+    "switches": 0,
+    "reloads": 0,
+    "charge": 0,
+    "overdrives": 0,
+    "dodged": 0,
+    "victoryEvents": 0,
+    "defeatEvents": 1,
+    "projectiles": 0,
+    "spawned": 8,
+    "bossArcs": 0,
+    "bossPulses": 0,
+    "bossSummons": 0,
+    "time": 21.875,
+    "health": 0,
+    "px": 0,
+    "pz": 0,
+    "psx": 960,
+    "psy": 537.7473754882812,
+    "fx": 0.83172208070755,
+    "fz": -0.5551923513412476,
+    "dodge": 0,
+    "overdriveSeconds": 0,
+    "meanFrameMs": 6.0616666666666665,
+    "p95FrameMs": 7,
+    "managedBytes": 2527232,
+    "enemies": []
+  },
+  "result": "Passed",
+  "finishedUtc": "2026-10-20T22:34:06.295Z"
+}
