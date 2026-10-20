@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="23" result="Passed" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.0455096">
+  <test-suite type="TestSuite" id="1000" name="Project Outpost" fullname="Project Outpost" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.045510" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1026" name="Outpost.EditModeTests.dll" fullname="C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/Library/ScriptAssemblies/Outpost.EditModeTests.dll" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.041373" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="32152" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1027" name="Outpost" fullname="Outpost" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.041203" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1028" name="Tests" fullname="Outpost.Tests" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.041115" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="CombatRulesTests" fullname="Outpost.Tests.CombatRulesTests" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.039256" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1015" name="ActiveCapReleasesOnlyAfterAUniqueDeath" fullname="Outpost.Tests.CombatRulesTests.ActiveCapReleasesOnlyAfterAUniqueDeath" methodname="ActiveCapReleasesOnlyAfterAUniqueDeath" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="117031793" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.011581" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="BossSpawnsOnceSummonsAreCappedAndBossDeathWinsOnce" fullname="Outpost.Tests.CombatRulesTests.BossSpawnsOnceSummonsAreCappedAndBossDeathWinsOnce" methodname="BossSpawnsOnceSummonsAreCappedAndBossDeathWinsOnce" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="641617622" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.001426" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="ConfiguredCostsUnlocksAndWeightsDriveTheActualRoster" fullname="Outpost.Tests.CombatRulesTests.ConfiguredCostsUnlocksAndWeightsDriveTheActualRoster" methodname="ConfiguredCostsUnlocksAndWeightsDriveTheActualRoster" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="170688892" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.001086" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="ConfiguredPreparationBudgetGrowthAndBossWaveDriveProgression" fullname="Outpost.Tests.CombatRulesTests.ConfiguredPreparationBudgetGrowthAndBossWaveDriveProgression" methodname="ConfiguredPreparationBudgetGrowthAndBossWaveDriveProgression" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="1990978597" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000285" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="DamageRespectsInvulnerabilityAndCountsDeathOnce" fullname="Outpost.Tests.CombatRulesTests.DamageRespectsInvulnerabilityAndCountsDeathOnce" methodname="DamageRespectsInvulnerabilityAndCountsDeathOnce" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="98431061" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000679" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="DefeatIsTerminalAndCannotBeOverwrittenByDeathOrStart" fullname="Outpost.Tests.CombatRulesTests.DefeatIsTerminalAndCannotBeOverwrittenByDeathOrStart" methodname="DefeatIsTerminalAndCannotBeOverwrittenByDeathOrStart" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="864351373" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000185" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="FinalRoundStartsReloadAndCompletesAtExactBoundary" fullname="Outpost.Tests.CombatRulesTests.FinalRoundStartsReloadAndCompletesAtExactBoundary" methodname="FinalRoundStartsReloadAndCompletesAtExactBoundary" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="1446557727" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000717" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="FireRateMultiplierChangesIntervalAndInvalidInputsSpendNothing" fullname="Outpost.Tests.CombatRulesTests.FireRateMultiplierChangesIntervalAndInvalidInputsSpendNothing" methodname="FireRateMultiplierChangesIntervalAndInvalidInputsSpendNothing" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="565956674" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000137" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="FiringRequiresTheExactIntervalWithoutCatchupBurst" fullname="Outpost.Tests.CombatRulesTests.FiringRequiresTheExactIntervalWithoutCatchupBurst" methodname="FiringRequiresTheExactIntervalWithoutCatchupBurst" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="1029680104" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000132" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="HealingClampsToMaximumAndCannotRevive" fullname="Outpost.Tests.CombatRulesTests.HealingClampsToMaximumAndCannotRevive" methodname="HealingClampsToMaximumAndCannotRevive" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="1761838710" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000189" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="HealthRejectsInvalidAmountsWithoutCorruptingState" fullname="Outpost.Tests.CombatRulesTests.HealthRejectsInvalidAmountsWithoutCorruptingState" methodname="HealthRejectsInvalidAmountsWithoutCorruptingState" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="1753430318" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.001324" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="InitialCountdownAndDuplicateSpawnNeverSpendBudget" fullname="Outpost.Tests.CombatRulesTests.InitialCountdownAndDuplicateSpawnNeverSpendBudget" methodname="InitialCountdownAndDuplicateSpawnNeverSpendBudget" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="1557925078" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000220" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="ManualReloadDoesNotRestartAndFullMagazineCannotReload" fullname="Outpost.Tests.CombatRulesTests.ManualReloadDoesNotRestartAndFullMagazineCannotReload" methodname="ManualReloadDoesNotRestartAndFullMagazineCannotReload" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="392940809" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000222" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="OverdriveCannotExtendAnActiveDurationOrConsumeChargeForInvalidTime" fullname="Outpost.Tests.CombatRulesTests.OverdriveCannotExtendAnActiveDurationOrConsumeChargeForInvalidTime" methodname="OverdriveCannotExtendAnActiveDurationOrConsumeChargeForInvalidTime" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="1901703280" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000256" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="OverdriveChargesCapsConsumesAndExpiresAtSixSeconds" fullname="Outpost.Tests.CombatRulesTests.OverdriveChargesCapsConsumesAndExpiresAtSixSeconds" methodname="OverdriveChargesCapsConsumesAndExpiresAtSixSeconds" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="30690500" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000242" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="UnequippedWeaponReloadAndCooldownAdvanceIndependently" fullname="Outpost.Tests.CombatRulesTests.UnequippedWeaponReloadAndCooldownAdvanceIndependently" methodname="UnequippedWeaponReloadAndCooldownAdvanceIndependently" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="1868480220" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000104" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="WaveBudgetsAndUnlocksAreEnforcedForEverySeed" fullname="Outpost.Tests.CombatRulesTests.WaveBudgetsAndUnlocksAreEnforcedForEverySeed" methodname="WaveBudgetsAndUnlocksAreEnforcedForEverySeed" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="101987150" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.010498" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="WavePlansAreRepeatableButSeedsChangeLaterRosters" fullname="Outpost.Tests.CombatRulesTests.WavePlansAreRepeatableButSeedsChangeLaterRosters" methodname="WavePlansAreRepeatableButSeedsChangeLaterRosters" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="1193650299" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.001475" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="WaveRequiresEntireBudgetAndAllDeathsThenSevenSecondIntermission" fullname="Outpost.Tests.CombatRulesTests.WaveRequiresEntireBudgetAndAllDeathsThenSevenSecondIntermission" methodname="WaveRequiresEntireBudgetAndAllDeathsThenSevenSecondIntermission" classname="Outpost.Tests.CombatRulesTests" runstate="Runnable" seed="802344561" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000471" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1021" name="DodgeClockTests" fullname="Outpost.Tests.DodgeClockTests" classname="Outpost.Tests.DodgeClockTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.001174" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1023" name="DurationAndCooldownHaveExactBoundaries" fullname="Outpost.Tests.DodgeClockTests.DurationAndCooldownHaveExactBoundaries" methodname="DurationAndCooldownHaveExactBoundaries" classname="Outpost.Tests.DodgeClockTests" runstate="Runnable" seed="1349743796" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000343" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="LastFrameCannotOvershootDodgeDistance" fullname="Outpost.Tests.DodgeClockTests.LastFrameCannotOvershootDodgeDistance" methodname="LastFrameCannotOvershootDodgeDistance" classname="Outpost.Tests.DodgeClockTests" runstate="Runnable" seed="39009722" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000172" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="RejectsNonFiniteTimes" fullname="Outpost.Tests.DodgeClockTests.RejectsNonFiniteTimes" methodname="RejectsNonFiniteTimes" classname="Outpost.Tests.DodgeClockTests" runstate="Runnable" seed="609480863" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000073" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="RejectsStationaryInputWithoutSpendingCooldown" fullname="Outpost.Tests.DodgeClockTests.RejectsStationaryInputWithoutSpendingCooldown" methodname="RejectsStationaryInputWithoutSpendingCooldown" classname="Outpost.Tests.DodgeClockTests" runstate="Runnable" seed="818591963" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.000059" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/mwpup/AppData/LocalLow/Independent/Project Outpost\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -39,7 +39,7 @@ namespace Outpost.Tests
             yield return null;
             Assert.That(Object.FindObjectsByType<PlayerController>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
             Assert.That(Camera.main, Is.Not.Null);
-            var session = Object.FindFirstObjectByType<FoundationSession>();
+            var session = Object.FindFirstObjectByType<GameSession>();
             session.SetPaused(true);
             Assert.That(Time.timeScale, Is.Zero);
             SceneManager.LoadScene("Home");
@@ -54,7 +54,7 @@ namespace Outpost.Tests
             SceneManager.LoadScene("Arena01");
             yield return null;
             yield return null;
-            var session = Object.FindFirstObjectByType<FoundationSession>();
+            var session = Object.FindFirstObjectByType<GameSession>();
             session.enabled = false;
             var player = Object.FindFirstObjectByType<PlayerController>();
             var command = new PlayerCommand(new Vector2(1, 1), new Vector3(20, 0, 0), false, false);
@@ -75,7 +75,7 @@ namespace Outpost.Tests
             SceneManager.LoadScene("Arena01");
             yield return null;
             yield return null;
-            Object.FindFirstObjectByType<FoundationSession>().enabled = false;
+            Object.FindFirstObjectByType<GameSession>().enabled = false;
             var player = Object.FindFirstObjectByType<PlayerController>();
             player.Simulate(new PlayerCommand(Vector2.right, Vector3.forward * 20, false, false), 0.1f, 0);
             Assert.That(player.transform.position.x, Is.GreaterThan(0.45f));
@@ -90,7 +90,7 @@ namespace Outpost.Tests
                 SceneManager.LoadScene("Arena01");
                 yield return null;
                 yield return null;
-                Object.FindFirstObjectByType<FoundationSession>().enabled = false;
+                Object.FindFirstObjectByType<GameSession>().enabled = false;
                 var player = Object.FindFirstObjectByType<PlayerController>();
                 var config = Resources.Load<PlayerConfig>("PlayerConfig");
                 double elapsed = 0;
@@ -110,7 +110,7 @@ namespace Outpost.Tests
             SceneManager.LoadScene("Arena01");
             yield return null;
             yield return null;
-            Object.FindFirstObjectByType<FoundationSession>().enabled = false;
+            Object.FindFirstObjectByType<GameSession>().enabled = false;
             var player = Object.FindFirstObjectByType<PlayerController>();
             var controller = player.GetComponent<CharacterController>();
             controller.enabled = false;
@@ -131,9 +131,9 @@ namespace Outpost.Tests
                 yield return null;
                 Assert.That(Object.FindObjectsByType<PlayerController>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
                 Assert.That(Object.FindObjectsByType<Camera>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
-                Assert.That(Object.FindObjectsByType<Outpost.UI.FoundationHud>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+                Assert.That(Object.FindObjectsByType<Outpost.UI.CombatHud>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
                 Assert.That(Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
-                Assert.That(InputSystem.ListEnabledActions().Count(action => action.actionMap?.name == "Desktop"), Is.EqualTo(4));
+                Assert.That(InputSystem.ListEnabledActions().Count(action => action.actionMap?.name == "Desktop"), Is.EqualTo(8));
                 SceneManager.LoadScene("Home");
                 yield return null;
                 yield return null;

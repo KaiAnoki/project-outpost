@@ -20,6 +20,8 @@ namespace Outpost.Player
             dodge = new DodgeClock(config.DodgeCooldown, config.DodgeDuration);
         }
 
+        public bool IsDodging(double now) => dodge.IsActive(now);
+        public float MovementMultiplier { get; set; } = 1;
         public void Simulate(PlayerCommand command, float deltaTime, double now)
         {
             var direction = new Vector3(command.Move.x, 0, command.Move.y);
@@ -27,7 +29,7 @@ namespace Outpost.Player
                 dashDirection = direction.normalized;
             var dashSeconds = (float)dodge.ActiveSeconds(now, deltaTime);
             var displacement = dashDirection * (config.DodgeDistance / config.DodgeDuration) * dashSeconds
-                + direction * config.MoveSpeed * (deltaTime - dashSeconds);
+                + direction * config.MoveSpeed * MovementMultiplier * (deltaTime - dashSeconds);
             // CharacterController sweeps against arena geometry during both walking and dodge.
             controller.Move(displacement + Vector3.down * (2 * deltaTime));
             var aim = command.AimPoint - transform.position;

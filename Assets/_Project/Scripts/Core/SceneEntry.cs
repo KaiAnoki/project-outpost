@@ -21,7 +21,7 @@ namespace Outpost.Core
                     gameObject.AddComponent<HomeScreen>();
                     break;
                 case SceneKind.Arena:
-                    gameObject.AddComponent<FoundationSession>();
+                    gameObject.AddComponent<GameSession>();
                     break;
             }
         }

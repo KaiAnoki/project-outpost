@@ -1,0 +1,20 @@
+PASS: Stationary dodge is rejected
+PASS: First moving dodge starts immediately
+PASS: Dodge is active inside its window
+PASS: Dodge stops at the exact duration
+PASS: Cooldown prevents early reuse
+PASS: Remaining cooldown is measured in seconds
+PASS: Dodge becomes ready at the exact cooldown
+PASS: Cooldown does not become negative
+PASS: Invalid command time cannot start dodge
+PASS: Time before activation is not an active dodge
+PASS: Final dash frame uses only remaining duration
+PASS: Completed dash contributes no extra movement
+Pure C# rules: 12 checks passed. Unity tests were not run by this script.
+PASS: process runner waits for completion and returns the actual nonzero child exit code.
+PASS: process runner preserves argument boundaries.
+PASS: installed editor version 6000.3.26f1_de8167e7440c matches the project.
+PASS: Web Build Support is installed.
+PASS: com.unity.render-pipelines.universal 17.3.0 matches the bundled core package.
+PASS: com.unity.test-framework 1.6.0 matches the bundled core package.
+Toolchain file checks passed. License activation, package resolution and Unity compilation are separate checks.

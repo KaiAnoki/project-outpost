@@ -85,6 +85,8 @@ namespace Outpost.Editor
             PlayerSettings.WebGL.template = "PROJECT:Outpost";
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
             PlayerSettings.WebGL.decompressionFallback = true;
+            CombatSetup.Ensure();
+            PlayerSettings.bundleVersion = "0.1.0";
             AssetDatabase.SaveAssets();
             Debug.Log("Outpost foundation settings prepared. This does not validate gameplay or a Web export.");
         }

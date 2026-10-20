@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f25a67ef147e3242ab5f98ad82974c0, type: 3}
+  m_Name: CombatConfig
+  m_EditorClassIdentifier: Outpost.Runtime::Outpost.Combat.CombatConfig
+  Weapons:
+  - {fileID: 11400000, guid: 564151bf2d0692443a3b7eebdd638e09, type: 2}
+  - {fileID: 11400000, guid: 302fafa2841b5594c8cf54f94ce9a6cc, type: 2}
+  Enemies:
+  - {fileID: 11400000, guid: 051697ed46e36ca488ce8eaee9309b57, type: 2}
+  - {fileID: 11400000, guid: afa5348a922ee9a44bf291ec4c5cad85, type: 2}
+  - {fileID: 11400000, guid: 157dd82b02676624db58a6f670489f89, type: 2}
+  - {fileID: 11400000, guid: 3857e3cf918c4aa45a4074cc3f044f52, type: 2}
+  WaveRules:
+    BaseBudget: 8
+    BudgetStep: 3
+    PreparationSeconds: 3
+    BossWave: 10
+    Roster:
+    - Kind: 0
+      ThreatCost: 1
+      UnlockWave: 1
+      Weight: 1
+    - Kind: 1
+      ThreatCost: 2
+      UnlockWave: 3
+      Weight: 1
+    - Kind: 2
+      ThreatCost: 4
+      UnlockWave: 5
+      Weight: 1
+  Seed: 1701
+  EnemyCap: 28
+  ProjectileCap: 192
+  EnemyProjectileCap: 64
+  SpawnInterval: 0.55
+  SpawnWarning: 0.8
+  Intermission: 7
+  SpawnDistance: 8
+  PickupHeal: 25
+  PickupLifetime: 15
+  RecoveryWave: 5
+  DropEveryKills: 8
+  BossPhaseThreshold: 0.4
+  BossPhaseRate: 1.4
+  BossArcRange: 8
+  BossArcAngle: 80
+  BossPulseSpeed: 7
+  BossPulseRadius: 22
+  BossPulseGap: 65
+  BossSummons: 3

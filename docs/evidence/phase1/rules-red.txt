@@ -1,0 +1,25 @@
+Exception: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\BuildScripts\Test-CombatCore.ps1:13
+Line |
+  13 |          throw "Missing production API source: $source"
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Missing production API source: Assets/_Project/Scripts/Combat/HealthModel.cs
+PASS ActiveCapReleasesOnlyAfterAUniqueDeath
+PASS BossSpawnsOnceSummonsAreCappedAndBossDeathWinsOnce
+PASS DamageRespectsInvulnerabilityAndCountsDeathOnce
+PASS DefeatIsTerminalAndCannotBeOverwrittenByDeathOrStart
+PASS FinalRoundStartsReloadAndCompletesAtExactBoundary
+PASS FireRateMultiplierChangesIntervalAndInvalidInputsSpendNothing
+PASS FiringRequiresTheExactIntervalWithoutCatchupBurst
+PASS HealingClampsToMaximumAndCannotRevive
+PASS HealthRejectsInvalidAmountsWithoutCorruptingState
+PASS InitialCountdownAndDuplicateSpawnNeverSpendBudget
+FAIL ManualReloadDoesNotRestartAndFullMagazineCannotReload:   Expected: 6
+  But was:  5
+
+PASS OverdriveCannotExtendAnActiveDurationOrConsumeChargeForInvalidTime
+PASS OverdriveChargesCapsConsumesAndExpiresAtSixSeconds
+PASS UnequippedWeaponReloadAndCooldownAdvanceIndependently
+PASS WaveBudgetsAndUnlocksAreEnforcedForEverySeed
+PASS WavePlansAreRepeatableButSeedsChangeLaterRosters
+PASS WaveRequiresEntireBudgetAndAllDeathsThenSevenSecondIntermission
+Combat core: 16 passed, 1 failed, 0 skipped. Real NUnit assertions against production sources; no Unity process.

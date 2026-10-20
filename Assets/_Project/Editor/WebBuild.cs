@@ -47,7 +47,7 @@ namespace Outpost.Editor
                 buildId = Guid.NewGuid().ToString("N"),
                 sourceCommit = string.IsNullOrEmpty(commit) ? "unversioned-local-source" : commit,
                 timestampUtc = DateTime.UtcNow.ToString("O"),
-                milestone = "Phase 0 foundation; primitive placeholder art; combat pending"
+                milestone = "Phase 1 ten-wave combat; original primitive placeholder art"
             }, true));
             Debug.Log("Unity Web export created at WebPreview. Local and Render browser execution are still required.");
         }

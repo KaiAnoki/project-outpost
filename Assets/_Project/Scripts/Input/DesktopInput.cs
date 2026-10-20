@@ -1,53 +1,41 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
 namespace Outpost.Input
 {
     public sealed class DesktopInput : IInputSource
     {
-        private readonly InputActionMap map;
-        private readonly InputAction move;
-        private readonly InputAction pointer;
-        private readonly InputAction dodge;
-        private readonly InputAction pause;
-        private bool suspended;
-        private bool waitForDodgeRelease = true;
-
+        private readonly InputActionMap map=new InputActionMap("Desktop");
+        private readonly InputAction move,pointer,dodge,pause,fire,switchWeapon,overdrive,reload;
+        private bool suspended,waitForDodgeRelease=true,waitForFireRelease=true;
         public DesktopInput()
         {
-            map = new InputActionMap("Desktop");
-            move = map.AddAction("Move", InputActionType.Value);
-            move.AddCompositeBinding("2DVector")
-                .With("Up", "<Keyboard>/w").With("Down", "<Keyboard>/s")
-                .With("Left", "<Keyboard>/a").With("Right", "<Keyboard>/d");
-            pointer = map.AddAction("Aim", InputActionType.Value, "<Pointer>/position");
-            dodge = map.AddAction("Dodge", InputActionType.Button, "<Keyboard>/space");
-            pause = map.AddAction("Pause", InputActionType.Button, "<Keyboard>/escape");
+            move=map.AddAction("Move",InputActionType.Value);
+            move.AddCompositeBinding("2DVector").With("Up","<Keyboard>/w").With("Down","<Keyboard>/s").With("Left","<Keyboard>/a").With("Right","<Keyboard>/d");
+            pointer=map.AddAction("Aim",InputActionType.Value,"<Pointer>/position");
+            dodge=map.AddAction("Dodge",InputActionType.Button,"<Keyboard>/space");
+            pause=map.AddAction("Pause",InputActionType.Button,"<Keyboard>/escape");
+            fire=map.AddAction("Fire",InputActionType.Button,"<Mouse>/leftButton");
+            switchWeapon=map.AddAction("Switch",InputActionType.Button,"<Keyboard>/q");
+            overdrive=map.AddAction("Overdrive",InputActionType.Button,"<Keyboard>/e");
+            reload=map.AddAction("Reload",InputActionType.Button,"<Keyboard>/r");
             map.Enable();
         }
-
-        public PlayerCommand Read(Camera camera, Vector3 playerPosition)
+        public PlayerCommand Read(Camera camera,Vector3 playerPosition)
         {
-            if (!Application.isFocused) return default;
-            var pausePressed = pause.WasPressedThisFrame();
-            if (suspended) return new PlayerCommand(Vector2.zero, playerPosition, false, pausePressed);
-            if (!dodge.IsPressed()) waitForDodgeRelease = false;
-            var screen = pointer.ReadValue<Vector2>();
-            if (screen.x < 0 || screen.x > Screen.width || screen.y < 0 || screen.y > Screen.height)
-                return new PlayerCommand(Vector2.zero, playerPosition, false, pausePressed);
-            var ray = camera.ScreenPointToRay(screen);
-            var floor = new Plane(Vector3.up, playerPosition);
-            var aim = floor.Raycast(ray, out var distance) ? ray.GetPoint(distance) : playerPosition;
-            return new PlayerCommand(move.ReadValue<Vector2>(), aim,
-                !waitForDodgeRelease && dodge.WasPressedThisFrame(), pausePressed);
+            if(!Application.isFocused)return default;
+            var pausePressed=pause.WasPressedThisFrame();
+            if(suspended)return new PlayerCommand(Vector2.zero,playerPosition,false,pausePressed);
+            if(!dodge.IsPressed())waitForDodgeRelease=false;
+            if(!fire.IsPressed())waitForFireRelease=false;
+            var screen=pointer.ReadValue<Vector2>();
+            if(screen.x<0||screen.x>Screen.width||screen.y<0||screen.y>Screen.height)return new PlayerCommand(Vector2.zero,playerPosition,false,pausePressed);
+            var ray=camera.ScreenPointToRay(screen);
+            var floor=new Plane(Vector3.up,playerPosition);
+            var aim=floor.Raycast(ray,out var distance)?ray.GetPoint(distance):playerPosition;
+            return new PlayerCommand(move.ReadValue<Vector2>(),aim,!waitForDodgeRelease&&dodge.WasPressedThisFrame(),pausePressed,
+                !waitForFireRelease&&fire.IsPressed(),switchWeapon.WasPressedThisFrame(),overdrive.WasPressedThisFrame(),reload.WasPressedThisFrame());
         }
-
-        public void Suspend(bool value)
-        {
-            suspended = value;
-            waitForDodgeRelease = true;
-        }
-
-        public void Dispose() => map.Dispose();
+        public void Suspend(bool value){suspended=value;waitForDodgeRelease=true;waitForFireRelease=true;}
+        public void Dispose()=>map.Dispose();
     }
 }

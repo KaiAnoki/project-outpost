@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5da698b3294cbb6499cbfd45ed4a811b, type: 3}
+  m_Name: PulseRifle
+  m_EditorClassIdentifier: Outpost.Runtime::Outpost.Combat.WeaponDefinition
+  Id: pulse-rifle
+  DisplayName: PULSE RIFLE
+  Damage: 13
+  FireInterval: 0.16666667
+  Magazine: 30
+  ReloadSeconds: 1.4
+  Pellets: 1
+  SpreadDegrees: 0
+  ProjectileSpeed: 42
+  ProjectileLifetime: 1.5
+  Color: {r: 0, g: 1, b: 1, a: 1}

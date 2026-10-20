@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Failed(Child)" total="13" passed="12" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-20 22:17:44Z" end-time="2026-10-20 22:17:48Z" duration="4.0872778">
+  <test-suite type="TestSuite" id="1022" name="Project Outpost" fullname="Project Outpost" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-10-20 22:17:44Z" end-time="2026-10-20 22:17:48Z" duration="4.087278" total="13" passed="12" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1016" name="Outpost.PlayModeTests.dll" fullname="C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/Library/ScriptAssemblies/Outpost.PlayModeTests.dll" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-10-20 22:17:44Z" end-time="2026-10-20 22:17:48Z" duration="4.082032" total="13" passed="12" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13904" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1017" name="Outpost" fullname="Outpost" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-10-20 22:17:44Z" end-time="2026-10-20 22:17:48Z" duration="4.081747" total="13" passed="12" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1018" name="Tests" fullname="Outpost.Tests" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-10-20 22:17:44Z" end-time="2026-10-20 22:17:48Z" duration="4.081620" total="13" passed="12" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="CombatIntegrationTests" fullname="Outpost.Tests.CombatIntegrationTests" classname="Outpost.Tests.CombatIntegrationTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-10-20 22:17:44Z" end-time="2026-10-20 22:17:46Z" duration="1.653347" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1004" name="CoverStopsProjectileBeforeEnemy" fullname="Outpost.Tests.CombatIntegrationTests.CoverStopsProjectileBeforeEnemy" methodname="CoverStopsProjectileBeforeEnemy" classname="Outpost.Tests.CombatIntegrationTests" runstate="Runnable" seed="802097839" result="Passed" start-time="2026-10-20 22:17:44Z" end-time="2026-10-20 22:17:44Z" duration="0.253185" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="DeadEnemyCannotAttackAndDefeatIsTerminal" fullname="Outpost.Tests.CombatIntegrationTests.DeadEnemyCannotAttackAndDefeatIsTerminal" methodname="DeadEnemyCannotAttackAndDefeatIsTerminal" classname="Outpost.Tests.CombatIntegrationTests" runstate="Runnable" seed="512129710" result="Failed" start-time="2026-10-20 22:17:44Z" end-time="2026-10-20 22:17:45Z" duration="0.211181" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: Defeat
+  But was:  Preparing
+]]></message>
+                <stack-trace><![CDATA[at Outpost.Tests.CombatIntegrationTests+<DeadEnemyCannotAttackAndDefeatIsTerminal>d__5.MoveNext () [0x000e6] in C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Assets\_Project\Tests\PlayMode\CombatIntegrationTests.cs:76
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1006" name="NavigationFindsRouteAroundCover" fullname="Outpost.Tests.CombatIntegrationTests.NavigationFindsRouteAroundCover" methodname="NavigationFindsRouteAroundCover" classname="Outpost.Tests.CombatIntegrationTests" runstate="Runnable" seed="363792103" result="Passed" start-time="2026-10-20 22:17:45Z" end-time="2026-10-20 22:17:45Z" duration="0.205904" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="PauseFreezesProjectileAndReplayCleansPools" fullname="Outpost.Tests.CombatIntegrationTests.PauseFreezesProjectileAndReplayCleansPools" methodname="PauseFreezesProjectileAndReplayCleansPools" classname="Outpost.Tests.CombatIntegrationTests" runstate="Runnable" seed="1892389534" result="Passed" start-time="2026-10-20 22:17:45Z" end-time="2026-10-20 22:17:45Z" duration="0.563832" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="SessionHasRealCombatAndTwoIndependentWeapons" fullname="Outpost.Tests.CombatIntegrationTests.SessionHasRealCombatAndTwoIndependentWeapons" methodname="SessionHasRealCombatAndTwoIndependentWeapons" classname="Outpost.Tests.CombatIntegrationTests" runstate="Runnable" seed="1878644550" result="Passed" start-time="2026-10-20 22:17:45Z" end-time="2026-10-20 22:17:46Z" duration="0.202438" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="SweptProjectileDamagesEnemyOnceAndReturnsToPool" fullname="Outpost.Tests.CombatIntegrationTests.SweptProjectileDamagesEnemyOnceAndReturnsToPool" methodname="SweptProjectileDamagesEnemyOnceAndReturnsToPool" classname="Outpost.Tests.CombatIntegrationTests" runstate="Runnable" seed="465664723" result="Passed" start-time="2026-10-20 22:17:46Z" end-time="2026-10-20 22:17:46Z" duration="0.209368" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1008" name="FoundationSceneTests" fullname="Outpost.Tests.FoundationSceneTests" classname="Outpost.Tests.FoundationSceneTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-20 22:17:46Z" end-time="2026-10-20 22:17:48Z" duration="2.427589" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1010" name="ArenaCreatesOnePlayerAndRestoresTimeOnExit" fullname="Outpost.Tests.FoundationSceneTests.ArenaCreatesOnePlayerAndRestoresTimeOnExit" methodname="ArenaCreatesOnePlayerAndRestoresTimeOnExit" classname="Outpost.Tests.FoundationSceneTests" runstate="Runnable" seed="212717199" result="Passed" start-time="2026-10-20 22:17:46Z" end-time="2026-10-20 22:17:46Z" duration="0.307430" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="BootstrapArrivesAtHome" fullname="Outpost.Tests.FoundationSceneTests.BootstrapArrivesAtHome" methodname="BootstrapArrivesAtHome" classname="Outpost.Tests.FoundationSceneTests" runstate="Runnable" seed="697347933" result="Passed" start-time="2026-10-20 22:17:46Z" end-time="2026-10-20 22:17:46Z" duration="0.291731" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="DodgeDistanceIsStableAtThirtySixtyAnd144FramesPerSecond" fullname="Outpost.Tests.FoundationSceneTests.DodgeDistanceIsStableAtThirtySixtyAnd144FramesPerSecond" methodname="DodgeDistanceIsStableAtThirtySixtyAnd144FramesPerSecond" classname="Outpost.Tests.FoundationSceneTests" runstate="Runnable" seed="449428387" result="Passed" start-time="2026-10-20 22:17:46Z" end-time="2026-10-20 22:17:47Z" duration="0.403771" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="DodgeStopsAtCover" fullname="Outpost.Tests.FoundationSceneTests.DodgeStopsAtCover" methodname="DodgeStopsAtCover" classname="Outpost.Tests.FoundationSceneTests" runstate="Runnable" seed="672045880" result="Passed" start-time="2026-10-20 22:17:47Z" end-time="2026-10-20 22:17:47Z" duration="0.198155" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="MovementAndAimRemainIndependent" fullname="Outpost.Tests.FoundationSceneTests.MovementAndAimRemainIndependent" methodname="MovementAndAimRemainIndependent" classname="Outpost.Tests.FoundationSceneTests" runstate="Runnable" seed="1312544856" result="Passed" start-time="2026-10-20 22:17:47Z" end-time="2026-10-20 22:17:47Z" duration="0.197003" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="MovementNormalizesDiagonalInputAndStopsAtArenaWall" fullname="Outpost.Tests.FoundationSceneTests.MovementNormalizesDiagonalInputAndStopsAtArenaWall" methodname="MovementNormalizesDiagonalInputAndStopsAtArenaWall" classname="Outpost.Tests.FoundationSceneTests" runstate="Runnable" seed="22060564" result="Passed" start-time="2026-10-20 22:17:47Z" end-time="2026-10-20 22:17:47Z" duration="0.304629" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="RepeatedTransitionsDoNotAccumulateSceneObjects" fullname="Outpost.Tests.FoundationSceneTests.RepeatedTransitionsDoNotAccumulateSceneObjects" methodname="RepeatedTransitionsDoNotAccumulateSceneObjects" classname="Outpost.Tests.FoundationSceneTests" runstate="Runnable" seed="1791036951" result="Passed" start-time="2026-10-20 22:17:47Z" end-time="2026-10-20 22:17:48Z" duration="0.723587" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/mwpup/AppData/LocalLow/Independent/Project Outpost\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

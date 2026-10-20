@@ -1,6 +1,7 @@
 param(
     [ValidatePattern('^[a-z0-9][a-z0-9/-]*$')][string]$PreviewBranch = 'web-preview',
-    [string]$ScratchDirectory
+    [string]$ScratchDirectory,
+    [string]$EvidenceDirectory = 'docs/evidence/local'
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
@@ -11,7 +12,7 @@ New-Item -ItemType Directory -Path $ScratchDirectory -Force | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'A real, complete Web export is required.' }
 $stamp = Get-Content -LiteralPath (Join-Path $projectRoot 'WebPreview/build-info.json') -Raw | ConvertFrom-Json
 foreach ($channel in @('chrome','msedge')) {
-    $report = Get-Content -LiteralPath (Join-Path $projectRoot "docs/evidence/local/$channel-report.json") -Raw | ConvertFrom-Json
+    $report = Get-Content -LiteralPath (Join-Path $projectRoot "$EvidenceDirectory/$channel-report.json") -Raw | ConvertFrom-Json
     if ($report.result -ne 'Passed' -or $report.build.buildId -ne $stamp.buildId -or $report.checks.Count -lt 10) {
         throw "The current build must pass the real local $channel checks before publishing."
     }
@@ -19,7 +20,7 @@ foreach ($channel in @('chrome','msedge')) {
 $workingChanges = & git -C $projectRoot status --porcelain
 if ($workingChanges) { throw 'Commit source changes before publishing the preview snapshot.' }
 $sourceHead = (& git -C $projectRoot rev-parse HEAD).Trim()
-& git -C $projectRoot diff --quiet $stamp.sourceCommit $sourceHead -- Assets/_Project/Scripts Assets/_Project/Scenes Assets/_Project/Config Assets/_Project/link.xml Assets/WebGLTemplates ProjectSettings Packages
+& git -C $projectRoot diff --quiet $stamp.sourceCommit $sourceHead -- Assets/_Project/Scripts Assets/_Project/Scenes Assets/_Project/Config Assets/_Project/Plugins Assets/_Project/Editor Assets/_Project/link.xml Assets/WebGLTemplates ProjectSettings Packages
 if ($LASTEXITCODE -ne 0) { throw 'Unity source differs from the tested build revision. Rebuild and retest before publishing.' }
 $oldIndex = $env:GIT_INDEX_FILE
 try {
