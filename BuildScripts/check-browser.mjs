@@ -45,11 +45,13 @@ function homeIsRendered(buffer) {
   return count>20;
 }
 for (const channel of channels) {
-  const report = {channel,url,headless:true,startedUtc:new Date().toISOString(),checks:[],console:[],pageErrors:[],failedRequests:[],responses:[]};
-  const browser = await chromium.launch({channel,headless:true});
+  const report = {channel,url,headless:false,startedUtc:new Date().toISOString(),checks:[],console:[],pageErrors:[],failedRequests:[],responses:[]};
+  const browser = await chromium.launch({channel,headless:false});
   report.browserVersion = browser.version();
   const context = await browser.newContext({viewport:{width:1366,height:768},deviceScaleFactor:1});
   const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Emulation.setFocusEmulationEnabled',{enabled:false});
   page.on('console', message => { if (['warning','error'].includes(message.type())) report.console.push({level:message.type(),text:message.text()}); });
   page.on('pageerror', error => report.pageErrors.push(error.message));
   page.on('requestfailed', request => report.failedRequests.push({url:request.url(),error:request.failure()?.errorText}));
@@ -105,12 +107,20 @@ for (const channel of channels) {
     assert.ok(changedFraction(paused,await canvas.screenshot()) < 0.001,'Paused image changed while movement was held');
     check('Escape pauses and movement does not advance the paused simulation');
     await page.keyboard.press('Escape'); await page.waitForTimeout(200);
-    const focusPage = await context.newPage(); await focusPage.goto('about:blank'); await focusPage.bringToFront();
-    await page.waitForTimeout(300); await page.bringToFront(); await page.waitForTimeout(200);
+    // Playwright reapplies focus emulation when navigation swaps the renderer.
+    // Disable it after the game has loaded so this is a real OS-window focus test.
+    await cdp.send('Emulation.setFocusEmulationEnabled',{enabled:false});
+    const {windowId} = await cdp.send('Browser.getWindowForTarget');
+    await cdp.send('Browser.setWindowBounds',{windowId,bounds:{windowState:'minimized'}});
+    await page.waitForTimeout(300);
+    report.focusWhileMinimized=await page.evaluate(()=>document.hasFocus());
+    assert.equal(report.focusWhileMinimized,false,'Browser did not actually lose focus');
+    await cdp.send('Browser.setWindowBounds',{windowId,bounds:{windowState:'normal'}});
+    await page.bringToFront(); await page.waitForTimeout(200);
     const focusPaused = await shot('focus-paused');
     assert.ok(changedFraction(paused,focusPaused) < 0.003,'Focus loss did not reproduce the observed paused view');
-    await focusPage.close(); await clickCanvas(640,387); await aim();
-    check('Tab focus loss pauses and explicit Resume returns to testing');
+    await clickCanvas(640,387); await aim();
+    check('Real window minimize/focus loss pauses and explicit Resume returns to testing');
 
     const dashStart = cyanPosition(await canvas.screenshot());
     await page.keyboard.down('d'); await page.keyboard.press('Space'); await page.waitForTimeout(200); await page.keyboard.up('d');

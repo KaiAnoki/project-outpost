@@ -5,9 +5,14 @@ services:
   - type: web
     runtime: static
     name: outpost-pc-preview
+    repo: https://github.com/KaiAnoki/project-outpost
+    branch: web-preview
     buildCommand: node BuildScripts/validate-export.mjs
     staticPublishPath: WebPreview
     autoDeployTrigger: off
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
     headers:
       - path: /index.html
         name: Cache-Control
