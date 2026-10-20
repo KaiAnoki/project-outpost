@@ -17,7 +17,7 @@ createServer((request, response) => {
     const rel = relative(root, path);
     if (rel === '..' || rel.startsWith('..' + sep) || !statSync(path).isFile()) throw new Error('Not a file inside preview');
   } catch { response.writeHead(404); response.end('Not found'); return; }
-  response.writeHead(200, {'Content-Type':types[extname(path)] || 'application/octet-stream','Cache-Control':'no-store'});
+  response.writeHead(200, {'Content-Type':types[extname(path)] || 'application/octet-stream','Content-Length':statSync(path).size,'Cache-Control':'no-store'});
   if (request.method === 'HEAD') response.end();
   else createReadStream(path).pipe(response);
 }).listen(port, '127.0.0.1', () => console.log(`Unity preview: http://127.0.0.1:${port}. Stop with Ctrl+C.`));

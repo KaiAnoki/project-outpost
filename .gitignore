@@ -12,3 +12,4 @@
 .vs/
 .idea/
 node_modules/
+/Assets/Resources/PerformanceTestRun*

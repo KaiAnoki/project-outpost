@@ -14,6 +14,10 @@ This is a **Phase 0 Unity source foundation**, not a built or verified game. It 
 
 Unity Hub, the pinned editor, and Web Build Support are now installed on this computer. The actual editor launch fails at license activation with exit 198, before package resolution or project import. All Unity-dependent project behavior still needs verification. Do not interpret the supplied scene files as editor-tested scenes.
 
+Update: licensing has since resolved, Unity Prepare exits 0, and the actual edit-mode and play-mode suites pass 4/4 and 7/7. Web and deployment verification are in progress. Current evidence takes precedence over the historical initiation notes below.
+
+If this editor reports the observed Burst `zlib: incorrect data check` during import, close Unity and run `./BuildScripts/Recover-BurstCache.ps1`, then retry Prepare. The recovery script verifies the bundled official archive's SHA-1 and extracts only into this project's generated cache. It does not alter the engine or shared caches.
+
 ## Checks that run without Unity
 
 From this project directory in PowerShell, with Node.js and PowerShell 7 installed:

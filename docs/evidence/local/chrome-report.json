@@ -1,0 +1,109 @@
+{
+  "channel": "chrome",
+  "url": "http://127.0.0.1:8080",
+  "headless": true,
+  "startedUtc": "2026-10-20T21:03:43.005Z",
+  "checks": [
+    "Unity Web loads and Home renders at 1366x768"
+  ],
+  "console": [
+    {
+      "level": "warning",
+      "text": "[UnityCache] Response is served without Content-Length header. Please reconfigure server to include valid Content-Length for better download performance."
+    },
+    {
+      "level": "warning",
+      "text": "[UnityCache] Response is served without Content-Length header. Please reconfigure server to include valid Content-Length for better download performance."
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "level": "warning",
+      "text": "[UnityCache] Response is served without Content-Length header. Please reconfigure server to include valid Content-Length for better download performance."
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    },
+    {
+      "level": "warning",
+      "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.wasm.unityweb",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:8080/",
+      "status": 200,
+      "type": "text/html; charset=utf-8",
+      "encoding": null
+    },
+    {
+      "url": "http://127.0.0.1:8080/build-info.json",
+      "status": 200,
+      "type": "application/json",
+      "encoding": null
+    },
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.loader.js",
+      "status": 200,
+      "type": "application/javascript",
+      "encoding": null
+    },
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.framework.js.unityweb",
+      "status": 200,
+      "type": "application/octet-stream",
+      "encoding": null
+    },
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.wasm.unityweb",
+      "status": 200,
+      "type": "application/octet-stream",
+      "encoding": null
+    },
+    {
+      "url": "http://127.0.0.1:8080/Build/WebPreview.data.unityweb",
+      "status": 200,
+      "type": "application/octet-stream",
+      "encoding": null
+    }
+  ],
+  "browserVersion": "155.0.8059.85",
+  "loadMilliseconds": 1553,
+  "build": {
+    "unityVersion": "6000.3.26f1",
+    "version": "0.0.1",
+    "buildId": "c1fbbf3a3bcc4a29a872a5052ec24865",
+    "sourceCommit": "6d4eacf6f621a8933e770fb136eb2246bb70f957",
+    "timestampUtc": "2026-10-20T21:03:00.7598706Z",
+    "milestone": "Phase 0 foundation; primitive placeholder art; combat pending"
+  },
+  "result": "Failed",
+  "failure": "AssertionError [ERR_ASSERTION]: No rendered cyan pilot found, matching pixels: 0\n    at cyanPosition (file:///C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/BuildScripts/check-browser.mjs:24:10)\n    at file:///C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/BuildScripts/check-browser.mjs:76:21",
+  "finishedUtc": "2026-10-20T21:03:45.829Z"
+}
