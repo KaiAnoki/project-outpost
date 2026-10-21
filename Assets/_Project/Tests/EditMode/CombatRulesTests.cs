@@ -2,12 +2,25 @@ using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using Outpost.Combat;
+using Outpost.Input;
 using Outpost.Waves;
+using UnityEngine;
 
 namespace Outpost.Tests
 {
     public sealed class CombatRulesTests
     {
+        [Test]
+        public void HeldMovementRequiresReleaseAfterPause()
+        {
+            var gate=new MovementReleaseGate();
+            Assert.That(gate.Read(Vector2.zero),Is.EqualTo(Vector2.zero));
+            Assert.That(gate.Read(Vector2.right),Is.EqualTo(Vector2.right));
+            gate.RequireRelease();
+            Assert.That(gate.Read(Vector2.right),Is.EqualTo(Vector2.zero),"A held move must not resume after focus returns");
+            Assert.That(gate.Read(Vector2.zero),Is.EqualTo(Vector2.zero));
+            Assert.That(gate.Read(Vector2.right),Is.EqualTo(Vector2.right),"A fresh move must work after release");
+        }
         [Test]
         public void DamageRespectsInvulnerabilityAndCountsDeathOnce()
         {
