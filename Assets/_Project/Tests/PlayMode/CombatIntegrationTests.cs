@@ -123,6 +123,17 @@ namespace Outpost.Tests
             Assert.That(Object.FindObjectsByType<GameSession>(FindObjectsSortMode.None).Length,Is.EqualTo(1));
             Assert.That(Object.FindFirstObjectByType<GameSession>().Projectiles.ActiveCount,Is.Zero);
         }
+        [UnityTest] public IEnumerator BrowserFocusCallbackPausesArena()
+        {
+            yield return Load();
+            var session=Object.FindFirstObjectByType<GameSession>();
+            var entry=session.GetComponent<SceneEntry>();
+            entry.PauseFromBrowser();
+            Assert.That(session.IsPaused,Is.True);
+            var pausedTime=Time.timeAsDouble;
+            yield return new WaitForSecondsRealtime(0.15f);
+            Assert.That(Time.timeAsDouble,Is.EqualTo(pausedTime).Within(0.01));
+        }
         [UnityTest] public IEnumerator EnemyWindupIsReadableAndAttackEntersRecovery()
         {
             yield return Load();

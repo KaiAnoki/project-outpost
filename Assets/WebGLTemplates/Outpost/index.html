@@ -25,6 +25,15 @@
   const status = document.getElementById('status');
   const fullscreen = document.getElementById('fullscreen');
   const buildUrl = 'Build';
+  let unityInstance = null;
+  const pauseForFocusLoss = () => {
+    if (unityInstance && window.outpostSnapshot?.scene === 'Arena01')
+      unityInstance.SendMessage('Arena01 Entry', 'PauseFromBrowser');
+  };
+  window.addEventListener('blur', pauseForFocusLoss);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseForFocusLoss();
+  });
   function fail(message) { loading.style.display = 'grid'; status.textContent = 'Unable to load the game. ' + message; document.getElementById('progress').hidden = true; }
   const config = {
     dataUrl: buildUrl + '/{{{ DATA_FILENAME }}}',
@@ -42,6 +51,7 @@
   loader.onload = () => {
     createUnityInstance(canvas, config, progress => { document.getElementById('progress').value = progress; })
       .then(instance => {
+        unityInstance = instance;
         window.outpostRuntimeHeapBytes = () => instance.Module?.HEAP8?.buffer?.byteLength || 0;
         loading.style.display = 'none'; fullscreen.disabled = false;
         fullscreen.onclick = () => instance.SetFullscreen(1);
@@ -49,6 +59,7 @@
         document.querySelector('main').addEventListener('keydown', event => {
           if (document.activeElement === canvas && ['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.code)) event.preventDefault();
         });
+        if (document.hidden || !document.hasFocus()) pauseForFocusLoss();
       }).catch(error => fail(String(error)));
   };
   document.body.appendChild(loader);

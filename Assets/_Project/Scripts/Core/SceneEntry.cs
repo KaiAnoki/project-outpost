@@ -9,6 +9,12 @@ namespace Outpost.Core
         public enum SceneKind { Bootstrap, Home, Arena }
         public SceneKind Kind;
 
+        // Called by the Web template when the browser hides or loses focus.
+        public void PauseFromBrowser()
+        {
+            if (Kind == SceneKind.Arena) GetComponent<GameSession>()?.SetPaused(true);
+        }
+
         private void Start()
         {
             Time.timeScale = 1;
