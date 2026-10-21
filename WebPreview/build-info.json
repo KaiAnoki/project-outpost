@@ -1,8 +1,8 @@
 {
     "unityVersion": "6000.3.26f1",
     "version": "0.1.0",
-    "buildId": "aa32eab3d4f64dd0a09490d29b938003",
-    "sourceCommit": "949ede2da1f6a9d16aa1ab09e496f774c0fd5926",
-    "timestampUtc": "2026-10-21T14:17:03.5863200Z",
+    "buildId": "c76a2eedb02c4f4b9cc78e967f7671d4",
+    "sourceCommit": "3b59328cd4c4663adad0c519119bc11420d62795",
+    "timestampUtc": "2026-10-21T18:38:46.7948800Z",
     "milestone": "Phase 1 ten-wave combat; original primitive placeholder art"
 }
