@@ -82,6 +82,7 @@ for(const channel of channels){
   for(let run=0;run<fullRuns;run++){
    if(run>0){await click(640,419);await arena();}
    const started=Date.now(),states=[],seen=new Set(),weapons=new Set(),known=new Map(),killed={};
+   const dimensions=await page.locator('canvas').evaluate(canvas=>({width:canvas.width,height:canvas.height}));
    let lastWave=0,lastLog=0,lastPerf=0,lastSwitch=0,pressed=new Set(),previous=null,mouseHeld=false;
    const play={run:run+1,startedUtc:new Date().toISOString(),waves:[],seenKinds:[],weaponShots:{},maxBossArcs:0,maxBossPulses:0,maxBossSummons:0,sawEnraged:false};
    while(true){
@@ -99,13 +100,17 @@ for(const channel of channels){
     if(radius<2){mx=1;mz=.25;}
     const keys=new Set();if(mx>.25)keys.add('d');if(mx<-.25)keys.add('a');if(mz>.25)keys.add('w');if(mz<-.25)keys.add('s');
     for(const key of pressed)if(!keys.has(key))await page.keyboard.up(key);for(const key of keys)if(!pressed.has(key))await page.keyboard.down(key);pressed=keys;
-    const targets=s.enemies.filter(e=>e.sx>20&&e.sx<1260&&e.sy>25&&e.sy<690).sort((a,b)=>Math.hypot(a.x-s.px,a.z-s.pz)-Math.hypot(b.x-s.px,b.z-s.pz));
+    const targets=s.enemies.filter(e=>e.sx>20&&e.sx<dimensions.width-20&&e.sy>25&&e.sy<dimensions.height-25).sort((a,b)=>Math.hypot(a.x-s.px,a.z-s.pz)-Math.hypot(b.x-s.px,b.z-s.pz));
     const target=targets[0];
     if(target){
      b=await page.locator('canvas').boundingBox();
      if(!mouseHeld){await page.mouse.move(b.x+b.width*.5,b.y+b.height*.5);await page.mouse.down();mouseHeld=true;}
-     await page.mouse.move(b.x+b.width*target.sx/1280,b.y+b.height*target.sy/720);
-     const distance=Math.hypot(target.x-s.px,target.z-s.pz);
+     const prior=previous?.enemies.find(enemy=>enemy.id===target.id),dt=previous?s.time-previous.time:0;
+     const vx=prior&&dt>0?(target.x-prior.x)/dt:0,vz=prior&&dt>0?(target.z-prior.z)/dt:0;
+     const distance=Math.hypot(target.x-s.px,target.z-s.pz),lead=distance/42+.05;
+     const aimX=target.sx+vx*lead*dimensions.height/22;
+     const aimY=target.sy-vz*lead*dimensions.height/22*Math.sin(55*Math.PI/180);
+     await page.mouse.move(b.x+b.width*Math.max(1,Math.min(dimensions.width-1,aimX))/dimensions.width,b.y+b.height*Math.max(1,Math.min(dimensions.height-1,aimY))/dimensions.height);
      const desired=distance<5.5?'scatter-cannon':'pulse-rifle';
      if(s.weapon!==desired&&s.time-lastSwitch>1.2){await page.keyboard.press('q');lastSwitch=s.time;}
      if(distance<2.5&&s.dodge<=0)await page.keyboard.press('Space');

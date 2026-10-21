@@ -1,0 +1,10 @@
+Mac launcher contract checks: Windows Git Bash with a fake editor command. These are not Mac Unity runtime tests.
+Unity Prepare completed. Log: /c/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/TestResults/mac launcher contract/TestResults/Prepare.log
+/c/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/TestResults/mac launcher contract
+PASS: spaced project/editor paths and Prepare arguments.
+Unity Prepare failed with exit 7. See /c/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/TestResults/mac launcher contract/TestResults/Prepare.log
+PASS: actual child failure exit 7 is propagated.
+Unity did not produce fresh NUnit results.
+PASS: stale NUnit result removed; missing fresh result fails.
+Usage: bash BuildScripts/run-unity.sh [Prepare|EditMode|PlayMode|Web]
+PASS: invalid action fails with usage exit 64.

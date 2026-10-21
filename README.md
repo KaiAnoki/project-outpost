@@ -1,5 +1,7 @@
 # Project Outpost
 
+Current development is on branch phase1-combat. For the MacBook Air transfer, start with [MAC_HANDOFF.md](docs/MAC_HANDOFF.md). Phase 1 implementation is present; its full deployed acceptance is still pending. The Phase 0 notes below describe the last completed milestone.
+
 **Phase 0 passed on October 20, 2026.** Play the verified foundation at [outpost-pc-preview.onrender.com](https://outpost-pc-preview.onrender.com). Source is in the private [KaiAnoki/project-outpost](https://github.com/KaiAnoki/project-outpost) repository.
 
 The real Unity project boots through Bootstrap and Home into Arena01. It provides WASD movement, independent mouse aim, collision, dodge, camera follow, pause, focus handling and return Home. All art is original primitive placeholder geometry. Combat, enemies, waves, progression, mobile controls and LAN play are pending. Phase 1 has not started.

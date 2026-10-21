@@ -18,3 +18,5 @@ A recurring Edge fallback-compression request abort was reproduced with CDP, the
 Task 5: publishing verified export to the existing authorized static service; remote full mission checks remain pending.
 
 Deployment integrity caught Git EOL conversion in exported index.html. Added a scoped .gitattributes rule to preserve all WebPreview bytes. Restart remote browser acceptance after republishing the identical Unity build. No game source or runtime assertion changed.
+
+October 21, 2026: user requested moving development to a 2025 MacBook Air. Prepared complete source handoff, native Mac launcher and continuation instructions. Pending Phase 1 work is recorded in MAC_HANDOFF.md; no complete deployed playthrough or Mac runtime verification is claimed.

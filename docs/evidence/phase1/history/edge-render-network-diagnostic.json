@@ -1,0 +1,79 @@
+[
+  {
+    "event": "request",
+    "id": "10548.5",
+    "url": "https://outpost-pc-preview.onrender.com/Build/WebPreview.wasm.unityweb",
+    "type": "Fetch",
+    "initiator": {
+      "type": "script",
+      "stack": {
+        "callFrames": [
+          {
+            "functionName": "b.fetchWithProgress",
+            "scriptId": "5",
+            "url": "https://outpost-pc-preview.onrender.com/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 11154
+          },
+          {
+            "functionName": "b.cachedFetch",
+            "scriptId": "5",
+            "url": "https://outpost-pc-preview.onrender.com/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 18280
+          },
+          {
+            "functionName": "A",
+            "scriptId": "5",
+            "url": "https://outpost-pc-preview.onrender.com/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 41366
+          },
+          {
+            "functionName": "T",
+            "scriptId": "5",
+            "url": "https://outpost-pc-preview.onrender.com/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 45236
+          },
+          {
+            "functionName": "",
+            "scriptId": "5",
+            "url": "https://outpost-pc-preview.onrender.com/Build/WebPreview.loader.js",
+            "lineNumber": 0,
+            "columnNumber": 47768
+          }
+        ]
+      }
+    }
+  },
+  {
+    "event": "response",
+    "id": "10548.5",
+    "status": 200,
+    "type": "binary/octet-stream",
+    "headers": {
+      "cf-cache-status": "HIT",
+      "etag": "\"af5e558d08a742dcfd266af10e5ce3b3-3\"",
+      "age": "144",
+      "x-content-type-options": "nosniff",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "rndr-id": "dfa18d59-c4ed-4190",
+      "date": "Tue, 20 Oct 2026 22:38:06 GMT",
+      "content-type": "binary/octet-stream",
+      "last-modified": "Tue, 20 Oct 2026 22:35:01 UTC",
+      "vary": "Accept-Encoding",
+      "strict-transport-security": "max-age=315360000; includeSubdomains; preload",
+      "cache-control": "public, max-age=0, s-maxage=300",
+      "cf-ray": "a4db82c97bca35c4-ATL",
+      "accept-ranges": "bytes",
+      "content-length": "10885262",
+      "server": "cloudflare"
+    }
+  },
+  {
+    "event": "finished",
+    "id": "10548.5",
+    "bytes": 10897802
+  }
+]
