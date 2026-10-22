@@ -20,3 +20,19 @@ Task 5: publishing verified export to the existing authorized static service; re
 Deployment integrity caught Git EOL conversion in exported index.html. Added a scoped .gitattributes rule to preserve all WebPreview bytes. Restart remote browser acceptance after republishing the identical Unity build. No game source or runtime assertion changed.
 
 October 21, 2026: user requested moving development to a 2025 MacBook Air. Prepared complete source handoff, native Mac launcher and continuation instructions. Pending Phase 1 work is recorded in MAC_HANDOFF.md; no complete deployed playthrough or Mac runtime verification is claimed.
+
+## October 22, 2026: final Mac execution and closeout
+
+Recovered the full tracked phase1-combat source on this Mac from the private GitHub repository. The official Apple silicon Unity 6000.3.26f1 editor, Web Build Support and Unity Personal license are working; Unity regenerated the local package cache. Phase 0 source and tests stayed in place.
+
+A real native Chrome tab switch on an earlier export exposed a focus bug: the arena continued and the pilot took damage while the tab was hidden. Added the Web template blur/visibility callbacks and SceneEntry.PauseFromBrowser, with a PlayMode regression. Source commit 949ede2da1f6a9d16aa1ab09e496f774c0fd5926 first fixed the pause. A further review found that DesktopInput.Suspend gated held fire and dodge but not a stale held movement vector. A new EditMode test reproduced that failure; MovementReleaseGate fixed it in final game-source commit 3b59328cd4c4663adad0c519119bc11420d62795. The test went red, then green. No Phase 2 or mobile code was added.
+
+Fresh actual Mac Unity results after the final change: EditMode 24 passed, 0 failed, 0 skipped, 0 inconclusive; PlayMode 20 passed, 0 failed, 0 skipped, 0 inconclusive. Ran Prepare, EditMode, PlayMode and Web through BuildScripts/run-unity.sh with UNITY_EDITOR set to /Applications/Unity/Unity-6000.3.26f1/Unity.app/Contents/MacOS/Unity and OUTPOST_SOURCE_COMMIT set to the final game-source commit. The final Web export passed BuildScripts/validate-export.mjs. Build ID c76a2eedb02c4f4b9cc78e967f7671d4; timestamp 2026-10-21T18:38:46.7948800Z.
+
+Published the exact tested export to the existing Render Static Site through web-preview commit 14cb025a751bb16ff6d390cac239db090b3663b7. Live deploy dep-dbcgdonavr4c73cik5u0, service srv-dbbtkeafngtc73a58nsg. All six served files and the root index match the local Unity export. The final deployed Chrome run passed 12 checks, including two input-driven complete ten-wave missions (446.935 and 432.928 seconds), all enemy types, Core Warden arcs/pulses/summons/enrage, Overdrive, victory once each, replay, enemy-caused defeat/restart, both weapons, reload, dodge and pause. No gameplay soft lock, duplicate victory, browser console error, page exception, failed request or HTTP asset error occurred.
+
+Native Chrome focus was checked separately because the automated minimize probe kept document.hasFocus true on this Mac. A real tab click while CUA held D for 1200 ms paused the final deployed game. On return, Resume advanced wave spawning and enemy damage while the pilot stayed in place and ammo remained 30/30; held movement did not resume. No synthetic blur was counted.
+
+Across 175 final deployed samples, mean reported frame time was 16.667 ms; p95 of sampled frame-time p95 values was 19 ms. Peak Unity managed heap 2.734 MiB, Chrome JS heap 75.311 MiB, WebAssembly heap 66.5 MiB. Six Chrome WebGL INVALID_ENUM warnings and three optional URP shader log messages remained nonfatal and are disclosed in PHASE1_ACCEPTANCE.md. A custom local gzip server caused request aborts; a plain static local server passed 10 checks on the identical export, and Render had zero request failures.
+
+Phase 1 PC combat acceptance passed. The final report, native focus captures, test XML/logs, asset manifest and verified source ZIP are included in the handoff deliverables.
