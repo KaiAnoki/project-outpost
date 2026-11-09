@@ -36,6 +36,7 @@ namespace Outpost.Core
         public bool RewardSaved{get;private set;}
         public string RunId{get;private set;}
         private bool upgradeFrozen;
+        private Material pilotMaterial;
         public int OverdriveActivations{get;private set;}
         public int DodgedHits{get;private set;}
         private void Start()
@@ -50,9 +51,10 @@ namespace Outpost.Core
             if(character!=null)
             {
                 var renderer=character.GetComponent<Renderer>();
-                renderer.sharedMaterial=new Material(renderer.sharedMaterial) { color =
+                pilotMaterial=new Material(renderer.sharedMaterial) { color =
                     profile.PilotColor=="orange"?new Color(1f,0.4f,0.18f):
                     profile.PilotColor=="violet"?new Color(0.7f,0.4f,1f):new Color(0.15f,0.86f,0.95f) };
+                renderer.sharedMaterial=pilotMaterial;
             }
             Player.AimSensitivity=profile.Settings.AimSensitivity;
             view=new GameObject("Arena camera").AddComponent<Camera>();view.tag="MainCamera";view.transform.SetParent(transform);
@@ -133,6 +135,6 @@ namespace Outpost.Core
         }
         private void OnApplicationFocus(bool focus){if(!focus)SetPaused(true);}
         private void OnApplicationPause(bool paused){if(paused)SetPaused(true);}
-        private void OnDestroy(){input?.Dispose();Time.timeScale=1;}
+        private void OnDestroy(){input?.Dispose();if(pilotMaterial!=null)Destroy(pilotMaterial);Time.timeScale=1;}
     }
 }

@@ -381,6 +381,7 @@ namespace Outpost.Tests
                     Assert.That(waves.TrySpawn(id, out kind), Is.True);
                     Assert.That(waves.RegisterDeath(id, now), Is.True);
                 }
+                if (waves.NeedsUpgrade) Assert.That(waves.CompleteUpgrade(now), Is.True);
                 now += 7;
                 waves.Tick(now);
             }

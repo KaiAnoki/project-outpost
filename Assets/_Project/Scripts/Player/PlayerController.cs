@@ -35,7 +35,7 @@ namespace Outpost.Player
             controller.Move(displacement + Vector3.down * (2 * deltaTime));
             var aim = command.AimPoint - transform.position;
             aim.y = 0;
-            if (aim.sqrMagnitude > 0.01f) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(aim), 720f * AimSensitivity * deltaTime);
+            if (aim.sqrMagnitude > 0.01f) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(aim), 2400f * AimSensitivity * deltaTime);
         }
     }
 }

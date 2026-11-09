@@ -57,9 +57,9 @@ namespace Outpost.UI
                 PreviewGui.Text(new Rect(395,210,500,65),won?"OUTPOST SECURED":"PILOT DOWN",36,won?Color.cyan:new Color(1,0.4f,0.3f));
                 PreviewGui.Text(new Rect(395,277,500,110),
                     "Waves cleared " + session.Progress.ClearedWaves + " / 10  /  Kills " + session.Kills +
-                    "\\nScore " + session.Result.Score + "  /  Credits +" + session.Result.Credits +
-                    "  /  XP +" + session.Result.Xp +
-                    "\\n" + (session.RewardSaved ? "Local save requested; verify on reload." : "SAVE FAILED: progress not persisted."), 19);
+                    "\nScore " + (session.Result != null ? session.Result.Score : 0) + "  /  Credits +" + (session.Result != null ? session.Result.Credits : 0) +
+                    "  /  XP +" + (session.Result != null ? session.Result.Xp : 0) +
+                    "\n" + (session.RewardSaved ? "Local save requested; verify on reload." : "SAVE FAILED: progress not persisted."), 19);
                 if(PreviewGui.Button(new Rect(410,390,460,58),won?"Replay mission":"Restart mission"))SceneManager.LoadScene("Arena01");
                 if(PreviewGui.Button(new Rect(410,470,460,58),"Return Home"))SceneManager.LoadScene("Home");
             }
@@ -68,7 +68,7 @@ namespace Outpost.UI
                 PreviewGui.Panel(new Rect(250,140,780,470));
                 PreviewGui.Text(new Rect(288,164,690,47),"FIELD MANUAL",34,Color.cyan);
                 PreviewGui.Text(new Rect(288,230,690,280),
-                    "WASD move / Mouse aim / Left click fire\\nR reload / Q change weapon / Space dodge\\nE Overdrive / Escape pause\\n\\nClear all ten waves. Choose one upgrade after waves 3, 6 and 9.\\nDefeat the Core Warden. Progress is browser-local.",21);
+                    "WASD move / Mouse aim / Left click fire\nR reload / Q change weapon / Space dodge\nE Overdrive / Escape pause\n\nClear all ten waves. Choose one upgrade after waves 3, 6 and 9.\nDefeat the Core Warden. Progress is browser-local.",21);
                 if(PreviewGui.Button(new Rect(430,524,420,54),"CLOSE / RESUME")){tutorial=false;session.SetPaused(false);}
             }
             else if(session.IsPaused)

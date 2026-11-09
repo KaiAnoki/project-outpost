@@ -80,16 +80,16 @@ namespace Outpost.UI
                     if (!owned)
                     {
                         if (PreviewGui.Button(new Rect(798, y + 7, 333, 53), "UNLOCK / " + weapon.UnlockCost + " CREDITS"))
-                            notice = saves.Purchase(weapon.Id, weapon.UnlockCost) ? "Weapon unlocked and saved." : "Unlock failed: check credits or storage.";
+                            notice = saves.Purchase(weapon.Id, weapon.UnlockCost) ? "Weapon unlock write accepted; verify persistence after reload." : "Unlock failed: check credits or storage.";
                     }
                     else
                     {
                         if (PreviewGui.Button(new Rect(590, y + 7, 260, 53),
                                 profile.FirstWeapon == weapon.Id ? "SLOT 1 / EQUIPPED" : "EQUIP SLOT 1"))
-                            notice = saves.Equip(0, weapon.Id) ? "Slot 1 saved." : "Cannot equip the same weapon in both slots.";
+                            notice = saves.Equip(0, weapon.Id) ? "Slot 1 write accepted." : "Cannot equip the same weapon in both slots.";
                         if (PreviewGui.Button(new Rect(865, y + 7, 260, 53),
                                 profile.SecondWeapon == weapon.Id ? "SLOT 2 / EQUIPPED" : "EQUIP SLOT 2"))
-                            notice = saves.Equip(1, weapon.Id) ? "Slot 2 saved." : "Cannot equip the same weapon in both slots.";
+                            notice = saves.Equip(1, weapon.Id) ? "Slot 2 write accepted." : "Cannot equip the same weapon in both slots.";
                     }
                 }
             }
@@ -119,7 +119,7 @@ namespace Outpost.UI
             if (PreviewGui.Button(new Rect(794, 505, 335, 50), "REDUCE SHAKE: " + (s.ReduceShake ? "ON" : "OFF")))
                 saves.Commit(p => { p.Settings.ReduceShake = !p.Settings.ReduceShake; return true; });
             PreviewGui.Text(new Rect(120, 566, 1000, 44),
-                "Browser-local settings. Current arena has no camera shake; this option also applies to future camera effects.", 15);
+                "Browser-local settings; verify saves after reload. Shake reduction applies to hit feedback.", 15);
             if (PreviewGui.Button(new Rect(120, 608, 260, 50), "BACK")) { page = ScreenPage.Home; notice = null; }
         }
 
