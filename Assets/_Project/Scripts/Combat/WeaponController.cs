@@ -103,3 +103,4 @@ namespace Outpost.Combat
             }
         }
     }
+}
