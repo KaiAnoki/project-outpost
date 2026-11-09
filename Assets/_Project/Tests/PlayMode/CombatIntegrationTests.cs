@@ -4,6 +4,7 @@ using Outpost.Core;
 using Outpost.Combat;
 using Outpost.Enemies;
 using Outpost.Input;
+using Outpost.Persistence;
 using Outpost.Waves;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -15,6 +16,7 @@ namespace Outpost.Tests
     {
         private IEnumerator Load()
         {
+            ProfileStore.ResetForTests();
             SceneManager.LoadScene("Arena01");
             yield return null;
             yield return null;

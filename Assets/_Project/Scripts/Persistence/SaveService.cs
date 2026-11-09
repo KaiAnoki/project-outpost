@@ -166,6 +166,22 @@ namespace Outpost.Persistence
     public static class ProfileStore
     {
         private static SaveService current;
+#if UNITY_EDITOR
+        private sealed class IsolatedTestBackend : ISaveBackend
+        {
+            private string text;
+            public bool TryRead(bool backup, out string value)
+            {
+                value = backup ? null : text;
+                return value != null;
+            }
+            public bool TryWrite(string value) { text = value; return true; }
+        }
+        public static void ResetForTests()
+        {
+            current = new SaveService(new IsolatedTestBackend());
+        }
+#endif
         public static SaveService Current
         {
             get { return current ?? (current = new SaveService(new FileSaveBackend())); }
