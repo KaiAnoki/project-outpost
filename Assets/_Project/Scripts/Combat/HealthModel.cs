@@ -32,6 +32,13 @@ namespace Outpost.Combat
             return healed;
         }
 
+        public void IncreaseMaximum(float bonus)
+        {
+            if (!IsPositiveFinite(bonus) || IsDead) return;
+            Maximum += bonus;
+            Current = Math.Min(Maximum, Current + bonus);
+        }
+
         private static bool IsPositiveFinite(float value)
         {
             return value > 0 && !float.IsNaN(value) && !float.IsInfinity(value);

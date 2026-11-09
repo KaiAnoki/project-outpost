@@ -26,6 +26,14 @@ namespace Outpost.Waves
         public int DefeatEvents { get; private set; }
         public int TotalSpawned { get; private set; }
         public bool IsBossAlive { get; private set; }
+        public bool NeedsUpgrade { get { return State == RunState.UpgradeSelection; } }
+        public bool CompleteUpgrade(double now)
+        {
+            if (State != RunState.UpgradeSelection || !IsFinite(now)) return false;
+            State = RunState.Intermission;
+            transitionAt = now + intermission;
+            return true;
+        }
 
         public WaveProgression(int seed, int cap = 28, double intermission = 7, WaveRules rules = null)
         {
@@ -100,8 +108,8 @@ namespace Outpost.Waves
                 if (RemainingToSpawn == 0 && AliveCount == 0)
                 {
                     ClearedWaves++;
-                    State = RunState.Intermission;
-                    transitionAt = now + intermission;
+                    if (Wave == 3 || Wave == 6 || Wave == 9) State = RunState.UpgradeSelection;
+                    else { State = RunState.Intermission; transitionAt = now + intermission; }
                 }
             }
             return true;

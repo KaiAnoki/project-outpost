@@ -8,9 +8,10 @@ namespace Outpost.Combat
         private double activeUntil = double.NegativeInfinity;
         public int Charge { get; private set; }
 
-        public void AddKill(bool heavy)
+        public void AddKill(bool heavy, float multiplier = 1f)
         {
-            Charge = Math.Min(100, Charge + (heavy ? 14 : 7));
+            if (float.IsNaN(multiplier) || float.IsInfinity(multiplier) || multiplier <= 0) return;
+            Charge = Math.Min(100, Charge + Math.Max(1, (int)Math.Round((heavy ? 14 : 7) * multiplier)));
         }
 
         public bool TryActivate(double now)

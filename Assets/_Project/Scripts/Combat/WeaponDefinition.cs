@@ -12,6 +12,9 @@ namespace Outpost.Combat
         public float ReloadSeconds;
         public int Pellets=1;
         public float SpreadDegrees;
+        public int BurstCount=1;
+        public float BurstSpacing=0.08f;
+        public long UnlockCost=0;
         public float ProjectileSpeed=42;
         public float ProjectileLifetime=1.5f;
         public Color Color=Color.cyan;

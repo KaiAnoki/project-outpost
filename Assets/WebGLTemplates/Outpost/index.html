@@ -42,6 +42,7 @@
     streamingAssetsUrl: 'StreamingAssets',
     companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
     productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+    autoSyncPersistentDataPath: true,
     productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
     showBanner: (message, type) => { if (type === 'error') fail(message); else console.warn(message); }
   };

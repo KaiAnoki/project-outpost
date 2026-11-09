@@ -12,6 +12,7 @@ namespace Outpost.Combat
         public int Ammo { get; private set; }
         public int Magazine { get; private set; }
         public bool IsReloading { get; private set; }
+        public double ReloadMultiplier { get; set; } = 1;
 
         public WeaponCycle(int magazine, double interval, double reload)
         {
@@ -36,13 +37,21 @@ namespace Outpost.Combat
             return true;
         }
 
+        public bool TryBurstRound(double now)
+        {
+            if (!IsFinite(now) || IsReloading || Ammo <= 0) return false;
+            Ammo--;
+            if (Ammo == 0) BeginReload(now);
+            return true;
+        }
+
         public bool BeginReload(double now)
         {
             if (!IsFinite(now)) return false;
             Tick(now);
             if (IsReloading || Ammo == Magazine) return false;
             IsReloading = true;
-            reloadEnds = now + reload;
+            reloadEnds = now + reload * (IsFinite(ReloadMultiplier) && ReloadMultiplier > 0 ? ReloadMultiplier : 1);
             return true;
         }
 

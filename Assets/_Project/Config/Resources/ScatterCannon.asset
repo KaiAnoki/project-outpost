@@ -20,6 +20,9 @@ MonoBehaviour:
   ReloadSeconds: 1.8
   Pellets: 8
   SpreadDegrees: 24
+  BurstCount: 1
+  BurstSpacing: 0.08
+  UnlockCost: 0
   ProjectileSpeed: 42
   ProjectileLifetime: 1.5
   Color: {r: 1, g: 0.7, b: 0.2, a: 1}

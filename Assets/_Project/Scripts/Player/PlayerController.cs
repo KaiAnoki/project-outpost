@@ -22,6 +22,7 @@ namespace Outpost.Player
 
         public bool IsDodging(double now) => dodge.IsActive(now);
         public float MovementMultiplier { get; set; } = 1;
+        public float AimSensitivity { get; set; } = 1;
         public void Simulate(PlayerCommand command, float deltaTime, double now)
         {
             var direction = new Vector3(command.Move.x, 0, command.Move.y);
@@ -34,7 +35,7 @@ namespace Outpost.Player
             controller.Move(displacement + Vector3.down * (2 * deltaTime));
             var aim = command.AimPoint - transform.position;
             aim.y = 0;
-            if (aim.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(aim);
+            if (aim.sqrMagnitude > 0.01f) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(aim), 720f * AimSensitivity * deltaTime);
         }
     }
 }

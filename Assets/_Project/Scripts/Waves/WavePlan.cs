@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Outpost.Waves
 {
     public enum EnemyKind { Skitter, Spitter, Bulwark, CoreWarden }
-    public enum RunState { Preparing, Spawning, Fighting, Intermission, Victory, Defeat }
+    public enum RunState { Preparing, Spawning, Fighting, Intermission, UpgradeSelection, Victory, Defeat }
 
     public static class WavePlan
     {
