@@ -89,6 +89,7 @@ namespace Outpost.Core
             if(IsTerminal||IsPaused)return false;
             if(Player.IsDodging(Time.timeAsDouble)){DodgedHits++;return false;}
             if(!Health.Damage(amount))return false;
+            view.GetComponent<ArenaCamera>()?.HitShake(Mathf.Min(0.3f,amount*0.012f));
             if(Health.IsDead){Progress.Defeat();Finish();}return true;
         }
         public void EnemyDied(EnemyController enemy)

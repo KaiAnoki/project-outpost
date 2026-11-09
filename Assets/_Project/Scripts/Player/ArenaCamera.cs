@@ -1,4 +1,5 @@
 using UnityEngine;
+using Outpost.Persistence;
 
 namespace Outpost.Player
 {
@@ -9,6 +10,7 @@ namespace Outpost.Player
         private PlayerConfig config;
         private Vector3 velocity;
         private Camera view;
+        private float shake;
 
         public void Initialize(Transform player, PlayerConfig settings)
         {
@@ -33,11 +35,24 @@ namespace Outpost.Player
             return focus - transform.forward * 27;
         }
 
+        public void HitShake(float intensity)
+        {
+            if(ProfileStore.Current.Profile.Settings.ReduceShake)return;
+            shake=Mathf.Max(shake,Mathf.Min(0.3f,intensity));
+        }
         private void LateUpdate()
         {
             if (target != null && Time.timeScale > 0)
+            {
                 transform.position = Vector3.SmoothDamp(transform.position, DesiredPosition(), ref velocity,
                     config.CameraSmoothing);
+                if(shake>0)
+                {
+                    var intensity=ProfileStore.Current.Profile.Settings.ReduceEffects?0.2f:1f;
+                    transform.position += Random.insideUnitSphere*shake*intensity;
+                    shake=Mathf.Max(0,shake-Time.deltaTime*1.5f);
+                }
+            }
         }
     }
 }

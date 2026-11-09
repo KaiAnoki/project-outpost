@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Outpost.Persistence;
 namespace Outpost.Combat
 {
     // One palette and shared materials per arena. Every visual belongs to the scene.
@@ -9,8 +10,11 @@ namespace Outpost.Combat
         public Material Material(Color color)
         {
             if(materials.TryGetValue(color,out var value))return value;
-            value=new Material(Resources.Load<Material>("PlaceholderPalette")){color=color};
-            value.EnableKeyword("_EMISSION");value.SetColor("_EmissionColor",color*0.25f);
+            var settings=ProfileStore.Current.Profile.Settings;
+            var visible=settings.HighContrast?Color.Lerp(color,Color.white,0.18f):color;
+            value=new Material(Resources.Load<Material>("PlaceholderPalette")){color=visible};
+            value.EnableKeyword("_EMISSION");
+            value.SetColor("_EmissionColor",visible*(settings.ReduceEffects?0.06f:0.25f));
             materials.Add(color,value);return value;
         }
         public GameObject Shape(PrimitiveType type,Transform parent,string label,Vector3 position,Vector3 scale,Color color)

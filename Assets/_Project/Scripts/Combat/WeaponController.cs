@@ -60,7 +60,7 @@ namespace Outpost.Combat
             }
             recoil = 0.22f;
             ShotsFired++;
-            session.Audio.Shot(Index);
+            session.Audio.Shot(weapon);
         }
 
         public void Simulate(PlayerCommand command, float delta, double now)

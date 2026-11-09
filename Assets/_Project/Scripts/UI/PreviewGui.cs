@@ -4,6 +4,7 @@ namespace Outpost.UI
 {
     internal static class PreviewGui
     {
+        public static float FontScale = 1f;
         public static void Begin()
         {
             var scale = Mathf.Min(Screen.width / 1280f, Screen.height / 720f);
@@ -14,14 +15,14 @@ namespace Outpost.UI
 
         public static void Text(Rect rect, string text, int size = 20, Color? color = null)
         {
-            var style = new GUIStyle(GUI.skin.label) { fontSize = size, wordWrap = true };
+            var style = new GUIStyle(GUI.skin.label) { fontSize = Mathf.RoundToInt(size * FontScale), wordWrap = true };
             style.normal.textColor = color ?? new Color(0.84f, 0.92f, 0.96f);
             GUI.Label(rect, text, style);
         }
 
         public static bool Button(Rect rect, string text)
         {
-            var style = new GUIStyle(GUI.skin.button) { fontSize = 20 };
+            var style = new GUIStyle(GUI.skin.button) { fontSize = Mathf.RoundToInt(20 * FontScale) };
             return GUI.Button(rect, text, style);
         }
 

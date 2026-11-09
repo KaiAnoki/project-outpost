@@ -1,4 +1,6 @@
 using Outpost.Core;
+using Outpost.Persistence;
+using Outpost.Progression;
 using Outpost.Waves;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,6 +10,7 @@ namespace Outpost.UI
     {
         private GameSession session;
         private bool confirmExit;
+        private bool tutorial;
         public void Initialize(GameSession owner)=>session=owner;
         private static void Bar(Rect rect,float fraction,Color color)
         {
@@ -17,6 +20,7 @@ namespace Outpost.UI
         private void OnGUI()
         {
             if(session.Health==null)return;
+            PreviewGui.FontScale = ProfileStore.Current.Profile.Settings.HudScale;
             PreviewGui.Begin();var now=Time.timeAsDouble;var weapon=session.Weapons.CurrentDefinition;var cycle=session.Weapons.CurrentCycle;
             PreviewGui.Panel(new Rect(18,16,1244,93));
             PreviewGui.Text(new Rect(34,25,300,28),"PILOT / "+Mathf.CeilToInt(session.Health.Current)+" HP",21);
@@ -25,6 +29,7 @@ namespace Outpost.UI
             PreviewGui.Text(new Rect(310,62,370,28),cycle.IsReloading?"RELOADING "+cycle.ReloadRemaining(now).ToString("0.0")+"s":"AMMO "+cycle.Ammo+" / "+cycle.Magazine+"   [R] Reload",18);
             PreviewGui.Text(new Rect(715,25,300,30),"WAVE "+session.Progress.Wave+" / 10",24);
             PreviewGui.Text(new Rect(715,62,300,28),session.Progress.State+" / "+session.Progress.AliveCount+" alive / "+session.Progress.RemainingToSpawn+" incoming",16);
+            if(PreviewGui.Button(new Rect(1010,31,53,48),"?")){tutorial=true;session.SetPaused(true);}
             if(PreviewGui.Button(new Rect(1070,31,175,48),"Pause / Esc"))session.SetPaused(true);
             PreviewGui.Panel(new Rect(18,628,1244,76));
             var remaining=session.Player.DodgeRemaining;
@@ -50,9 +55,21 @@ namespace Outpost.UI
                 PreviewGui.Panel(new Rect(350,185,580,410));
                 var won=session.Progress.State==RunState.Victory;
                 PreviewGui.Text(new Rect(395,210,500,65),won?"OUTPOST SECURED":"PILOT DOWN",36,won?Color.cyan:new Color(1,0.4f,0.3f));
-                PreviewGui.Text(new Rect(395,285,500,85),"Waves cleared "+session.Progress.ClearedWaves+" / 10\nInfestation units defeated "+session.Kills,23);
+                PreviewGui.Text(new Rect(395,277,500,110),
+                    "Waves cleared " + session.Progress.ClearedWaves + " / 10  /  Kills " + session.Kills +
+                    "\\nScore " + session.Result.Score + "  /  Credits +" + session.Result.Credits +
+                    "  /  XP +" + session.Result.Xp +
+                    "\\n" + (session.RewardSaved ? "Local save requested; verify on reload." : "SAVE FAILED: progress not persisted."), 19);
                 if(PreviewGui.Button(new Rect(410,390,460,58),won?"Replay mission":"Restart mission"))SceneManager.LoadScene("Arena01");
                 if(PreviewGui.Button(new Rect(410,470,460,58),"Return Home"))SceneManager.LoadScene("Home");
+            }
+            else if(session.IsPaused && tutorial)
+            {
+                PreviewGui.Panel(new Rect(250,140,780,470));
+                PreviewGui.Text(new Rect(288,164,690,47),"FIELD MANUAL",34,Color.cyan);
+                PreviewGui.Text(new Rect(288,230,690,280),
+                    "WASD move / Mouse aim / Left click fire\\nR reload / Q change weapon / Space dodge\\nE Overdrive / Escape pause\\n\\nClear all ten waves. Choose one upgrade after waves 3, 6 and 9.\\nDefeat the Core Warden. Progress is browser-local.",21);
+                if(PreviewGui.Button(new Rect(430,524,420,54),"CLOSE / RESUME")){tutorial=false;session.SetPaused(false);}
             }
             else if(session.IsPaused)
             {
@@ -63,8 +80,22 @@ namespace Outpost.UI
                 if(PreviewGui.Button(new Rect(410,435,460,55),confirmExit?"Return Home":"Exit arena")){if(confirmExit)SceneManager.LoadScene("Home");else confirmExit=true;}
             }
             else confirmExit=false;
-            PreviewGui.Text(new Rect(20,602,600,18),"PHASE 1 / ORIGINAL PLACEHOLDER ART",12,new Color(0.65f,0.75f,0.8f));
+            if(session.Progress.NeedsUpgrade && !session.IsPaused)
+            {
+                PreviewGui.Panel(new Rect(230,148,820,454));
+                PreviewGui.Text(new Rect(274,176,740,54),"WAVE " + session.Progress.Wave + " CLEARED",32,Color.cyan);
+                PreviewGui.Text(new Rect(274,225,740,42),"CHOOSE ONE TEMPORARY UPGRADE",22);
+                var offers=RunUpgrades.Choices(session.Config.Seed,session.Progress.Wave);
+                for(var i=0;i<offers.Length;i++)
+                    if(PreviewGui.Button(new Rect(282,282+i*92,715,70),RunUpgrades.Describe(offers[i])))
+                    {
+                        session.ChooseUpgrade(i);
+                        session.Audio.UiConfirm();
+                    }
+            }
+            PreviewGui.Text(new Rect(20,602,600,18),"PHASE 2 / STYLIZED PROTOTYPE ART",12,new Color(0.65f,0.75f,0.8f));
             GUI.matrix=Matrix4x4.identity;
+            PreviewGui.FontScale=1;
         }
     }
 }
