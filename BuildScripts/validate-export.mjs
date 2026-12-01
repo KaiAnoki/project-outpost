@@ -21,7 +21,9 @@ export function validateExport(root) {
   for (const key of ['buildId', 'unityVersion', 'sourceCommit', 'timestampUtc', 'milestone']) {
     if (typeof stamp[key] !== 'string' || !stamp[key].trim()) throw new Error(`Build stamp lacks ${key}`);
   }
-  if (readFileSync(join(root, 'index.html'), 'utf8').includes('{{{')) throw new Error('Unexpanded Unity template found instead of a built export.');
+  const page = readFileSync(join(root, 'index.html'), 'utf8');
+  if (page.includes('{{{')) throw new Error('Unexpanded Unity template found instead of a built export.');
+  if (page.includes('src="fullscreen.js"')) requireFile('fullscreen.js');
   return stamp;
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

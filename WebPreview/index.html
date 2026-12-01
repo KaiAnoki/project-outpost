@@ -9,16 +9,18 @@
     *{box-sizing:border-box}body{margin:0;background:#07111c;color:#dbe8f3;font:15px system-ui,sans-serif;min-height:100vh;display:grid;place-content:center;padding:16px}
     main{width:min(1280px,calc(100vw - 32px),calc((100dvh - 164px)*1.7777778))}header,footer{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:14px 0}h1{margin:0;font-size:20px;letter-spacing:.12em}
     .tag{color:#62dbe7;font-size:12px;letter-spacing:.1em}.stage{position:relative;background:#0b1928;aspect-ratio:16/9;border:1px solid #30465c}
-    canvas{width:100%;height:100%;display:block;outline:none}canvas:focus-visible{outline:2px solid #62dbe7}#loading{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:#0b1928}progress{width:280px;accent-color:#62dbe7}
+    canvas{width:100%;height:100%;display:block;outline:none}canvas:fullscreen{width:100vw;height:100vh;background:#0b1928}canvas:focus-visible{outline:2px solid #62dbe7}#loading{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:#0b1928}progress{width:280px;accent-color:#62dbe7}
     button{background:#143047;color:#e7f6ff;border:1px solid #53748b;border-radius:4px;padding:10px 16px;cursor:pointer}button:disabled{opacity:.4;cursor:wait}footer{color:#94aabb;font-size:13px;flex-wrap:wrap}#build{font-size:11px;max-width:100%;overflow-wrap:anywhere}
   </style>
 </head>
 <body>
 <main>
   <header><div><h1>PROJECT OUTPOST</h1><span class="tag">PC COMBAT / PLACEHOLDER ART</span></div><button id="fullscreen" disabled>Fullscreen</button></header>
+  <div id="fullscreen-status" role="status" aria-live="polite"></div>
   <div class="stage"><canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Outpost game. WASD move, mouse aim, Space dodge, Escape pause."></canvas><div id="loading" role="status"><span id="status">Loading Unity Web build…</span><progress id="progress" max="1" value="0"></progress></div></div>
   <footer><span>WASD move · Mouse aim · Space dodge · Esc pause<br>Click the game to focus. Left click fire · R reload · Q switch · E Overdrive.</span><span id="build">Loading build information…</span></footer>
 </main>
+<script src="fullscreen.js"></script>
 <script>
   const canvas = document.getElementById('unity-canvas');
   const loading = document.getElementById('loading');
@@ -54,7 +56,7 @@
         unityInstance = instance;
         window.outpostRuntimeHeapBytes = () => instance.Module?.HEAP8?.buffer?.byteLength || 0;
         loading.style.display = 'none'; fullscreen.disabled = false;
-        fullscreen.onclick = () => instance.SetFullscreen(1);
+        OutpostFullscreen.bind({canvas, button: fullscreen, status: document.getElementById('fullscreen-status'), document});
         canvas.addEventListener('pointerdown', () => canvas.focus());
         document.querySelector('main').addEventListener('keydown', event => {
           if (document.activeElement === canvas && ['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.code)) event.preventDefault();
