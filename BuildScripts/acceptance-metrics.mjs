@@ -7,6 +7,11 @@ export function requireWindows(platform,buildId){
  assert.equal(platform,'win32','Current Windows hardware is required; do not count a Mac run as Windows evidence');
  assert.ok(buildId,'Set OUTPOST_EXPECTED_BUILD_ID to the final tested build ID');
 }
+export function assertTerminalCounters(s){
+ assert.ok(s.spawned>=s.kills,'Observed kills exceed total spawns');
+ assert.equal(s.alive,0);assert.equal(s.cleared,10);
+ assert.equal(s.victoryEvents,1);assert.equal(s.defeatEvents,0);
+}
 export function summarizeFrames(frames){
  const sorted=frames.filter(x=>Number.isFinite(x)&&x>0).sort((a,b)=>a-b);
  if(!sorted.length)return {count:0};

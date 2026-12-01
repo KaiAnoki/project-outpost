@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import os from 'node:os';
 import {verifyFocusSafety} from './focus-safety.mjs';
-import {renderDimensions,assertRenderTarget,summarizeFrames} from './acceptance-metrics.mjs';
+import {renderDimensions,assertRenderTarget,summarizeFrames,assertTerminalCounters} from './acceptance-metrics.mjs';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {createRequire} from 'node:module';
@@ -136,7 +136,7 @@ for(const channel of channels){
    for(const kind of ['Skitter','Spitter','Bulwark','CoreWarden'])assert.ok(seen.has(kind),`Never encountered ${kind}`);
    assert.ok(play.maxBossArcs>0&&play.maxBossPulses>0&&play.maxBossSummons>0&&play.sawEnraged,'Missing required boss attack or enrage');
    for(const weapon of ['pulse-rifle','scatter-cannon'])assert.ok(play.weaponShots[weapon]>0,`No actual shots for ${weapon}`);
-   assert.equal(s.spawned,s.kills,'Spawn/kill counters diverged at victory');
+   assertTerminalCounters(s);play.survivorsRemovedAtVictory=s.spawned-s.kills;
    play.seenKinds=[...seen];play.killsByObservedKind=killed;play.final=s;play.durationSeconds=(Date.now()-started)/1000;play.finishedUtc=new Date().toISOString();play.result='Passed';
    report.playthroughs.push(play);await shot(`run${run+1}-victory`);check(`Full input-driven mission ${run+1}: all ten waves, boss, Overdrive and victory`);
    if(await page.evaluate(()=>!!document.fullscreenElement)){await page.evaluate(()=>document.exitFullscreen());await wait(400);}

@@ -1,3 +1,9 @@
+# Current acceptance notice, December 1, 2026
+
+The following October record is historical evidence. Current readiness is governed by [closure results](PHASE1_CLOSURE_RESULTS.md) and the [closure checklist](PHASE1_CLOSURE_CHECKLIST.md). Required Windows target-machine checks remain open until actually executed. No unconditional Phase 1 approval or acceptance of the existing Phase 2 branch is implied.
+
+## Historical October acceptance record
+
 # Phase 1 acceptance evidence
 
 **Status: Phase 1 PC combat passed on October 22, 2026 (America/New_York).** Phase 0 remains intact. Phase 2 and mobile integration have not started.

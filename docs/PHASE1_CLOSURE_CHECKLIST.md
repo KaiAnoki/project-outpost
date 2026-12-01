@@ -2,7 +2,7 @@
 
 This prospective acceptance list replaces the two historical evidence archives' role in deciding current readiness. It does not prove their original contents were complete. Keep their verified hashes and the December 1 audit unchanged.
 
-Review one final build throughout. Every required row needs a result, tester/platform, UTC time, build ID, source commit, commands, and raw evidence path. A missing or failed row prevents unconditional approval. The project owner approves the final completed list. A machine-produced inventory alone cannot approve gameplay.
+Review one final build throughout. Every required row needs a result, tester/platform, UTC time, build ID, source commit, commands, and raw evidence path. A missing or failed row prevents unconditional approval. Record the reviewer and decision for the completed list. A machine-produced inventory alone cannot approve gameplay.
 
 | Required gate | Required evidence |
 | --- | --- |

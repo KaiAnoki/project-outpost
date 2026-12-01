@@ -11,3 +11,8 @@ test('raw frame summary includes slow tail rather than averaging rolling average
 test('Windows platform gate refuses Mac or an absent build identity',()=>{
  assert.throws(()=>requireWindows('darwin','abc'),/Windows hardware/);assert.throws(()=>requireWindows('win32',''),/build ID/);assert.doesNotThrow(()=>requireWindows('win32','abc'));
 });
+test('terminal counters allow victory cleanup of surviving summons',async()=>{
+ const {assertTerminalCounters}=await import('./acceptance-metrics.mjs');
+ assert.doesNotThrow(()=>assertTerminalCounters({spawned:101,kills:100,alive:0,cleared:10,victoryEvents:1,defeatEvents:0}));
+ assert.throws(()=>assertTerminalCounters({spawned:99,kills:100,alive:0,cleared:10,victoryEvents:1,defeatEvents:0}),/kills exceed/);
+});
