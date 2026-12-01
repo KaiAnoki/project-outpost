@@ -37,3 +37,7 @@ test('rejects an empty data asset', t => {
 test('accepts file layout without claiming browser verification', t => {
   assert.equal(validateExport(fixture(t)).buildId, 'fixture');
 });
+test('rejects an export missing the fullscreen controller referenced by its page',t=>{
+ const root=fixture(t);writeFileSync(join(root,'index.html'),'<script src="fullscreen.js"></script>');
+ assert.throws(()=>validateExport(root),/fullscreen.js/);
+});

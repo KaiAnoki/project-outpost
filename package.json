@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "test": "node --test BuildScripts/export-validation.test.mjs",
+    "test": "node --test BuildScripts/*.test.mjs",
     "test:browser": "node BuildScripts/check-browser.mjs"
   },
   "devDependencies": {

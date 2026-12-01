@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import os from 'node:os';
+import {verifyFocusSafety} from './focus-safety.mjs';
+import {renderDimensions,assertRenderTarget,summarizeFrames} from './acceptance-metrics.mjs';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {createRequire} from 'node:module';
@@ -11,11 +14,11 @@ const channels=(process.env.OUTPOST_BROWSER_CHANNELS||'chrome,msedge').split(','
 const fullRuns=Number(process.env.OUTPOST_FULL_RUNS||0);
 mkdirSync(output,{recursive:true});
 for(const channel of channels){
- const report={channel,url,startedUtc:new Date().toISOString(),checks:[],console:[],pageErrors:[],failedRequests:[],responses:[],playthroughs:[],performance:[]};
+ const report={platform:process.platform,osRelease:os.release(),cpu:os.cpus()[0]?.model,totalMemoryBytes:os.totalmem(),channel,url,startedUtc:new Date().toISOString(),checks:[],console:[],pageErrors:[],failedRequests:[],responses:[],playthroughs:[],performance:[]};
  const browser=await chromium.launch({channel,headless:false});report.browserVersion=browser.version();
  const context=await browser.newContext({viewport:{width:1366,height:768},deviceScaleFactor:1});
  const page=await context.newPage();const cdp=await context.newCDPSession(page);
- page.on('console',m=>{if(['warning','error'].includes(m.type()))report.console.push({level:m.type(),text:m.text()});});
+ page.on('console',m=>{report.console.push({level:m.type(),text:m.text()});});
  page.on('pageerror',e=>report.pageErrors.push(e.message));
  page.on('requestfailed',r=>report.failedRequests.push({url:r.url(),error:r.failure()?.errorText}));
  page.on('response',r=>{if(r.url().startsWith(new URL(url).origin))report.responses.push({url:r.url(),status:r.status(),type:r.headers()['content-type'],encoding:r.headers()['content-encoding']||null});});
@@ -56,17 +59,16 @@ for(const channel of channels){
   await page.keyboard.down('d');await page.mouse.down();await wait(500);s=await snapshot();
   assert.equal(s.time,paused.time);assert.equal(s.shots,paused.shots);await release();check('Pause freezes movement, firing and simulation');
   await page.keyboard.press('Escape');await wait(200);
-  await cdp.send('Emulation.setFocusEmulationEnabled',{enabled:false});const {windowId}=await cdp.send('Browser.getWindowForTarget');
-  await page.mouse.down();await cdp.send('Browser.setWindowBounds',{windowId,bounds:{windowState:'minimized'}});await wait(400);
-  assert.equal(await page.evaluate(()=>document.hasFocus()),false);
-  await cdp.send('Browser.setWindowBounds',{windowId,bounds:{windowState:'normal'}});await page.bringToFront();await wait(250);
-  s=await snapshot();assert.ok(s.paused);await shot('focus-paused');const shots=s.shots;
-  await page.keyboard.press('Escape');await wait(1100);assert.equal((await snapshot()).shots,shots,'Held fire resumed without release');
-  await release();check('Actual focus loss pauses and held fire cannot restart on resume');
+  report.focus=await verifyFocusSafety({page,context,output,prefix:`${channel}-focus`});
+  check('Real tab change pauses active held movement/fire; Resume blocks both until release, fresh inputs work');
   await page.setViewportSize({width:1920,height:1080});await wait(200);await shot('arena-1920x1080');
   const layout=await page.evaluate(()=>({w:innerWidth,h:innerHeight,sw:document.documentElement.scrollWidth,sh:document.documentElement.scrollHeight}));assert.ok(layout.sw<=layout.w&&layout.sh<=layout.h);
   check('HUD and page fit 1920x1080 without overflow');
-  await page.getByRole('button',{name:'Fullscreen',exact:true}).click();await wait(200);assert.ok(await page.evaluate(()=>!!document.fullscreenElement));await page.keyboard.press('Escape');await wait(200);check('Fullscreen control works');
+  await page.bringToFront();
+  await page.getByRole('button',{name:'Fullscreen',exact:true}).click();
+  await page.waitForFunction(()=>!!document.fullscreenElement,null,{timeout:5000});
+  await wait(500);report.fullscreenDimensions=await renderDimensions(page);
+  await page.evaluate(()=>document.exitFullscreen());await wait(400);check('Fullscreen control enters and exits real browser fullscreen');
   s=await snapshot();if(!s.paused){await page.keyboard.press('Escape');await wait(150);}await click(640,462);await click(640,462);
   await page.waitForFunction(()=>window.outpostSnapshot?.scene==='Home');await shot('home-return');
   await click(320,441);await arena();check('Confirmed return Home and fresh mission transition work');
@@ -81,10 +83,18 @@ for(const channel of channels){
   await click(640,419);await arena();s=await snapshot();assert.equal(s.kills,0);assert.equal(s.health,100);assert.equal(s.wave,1);check('Enemy attacks produce defeat once and Restart resets mission state');
   for(let run=0;run<fullRuns;run++){
    if(run>0){await click(640,419);await arena();}
+   if(process.env.OUTPOST_REQUIRE_1080==='1'){
+    await page.bringToFront();await page.getByRole('button',{name:'Fullscreen',exact:true}).click();
+    await page.waitForFunction(()=>!!document.fullscreenElement,null,{timeout:5000});await wait(700);
+    await click(900,500);if((await snapshot()).paused){await page.keyboard.press('Escape');await wait(200);}
+   }
+   const runDimensions=await renderDimensions(page);
+   if(process.env.OUTPOST_REQUIRE_1080==='1')assertRenderTarget(runDimensions,1920,1080);
+   await page.evaluate(()=>{window.outpostAuditFrames=[];window.outpostAuditFramesActive=true;let last=performance.now();const sample=now=>{if(!window.outpostAuditFramesActive)return;window.outpostAuditFrames.push(now-last);last=now;requestAnimationFrame(sample);};requestAnimationFrame(sample);});
    const started=Date.now(),states=[],seen=new Set(),weapons=new Set(),known=new Map(),killed={};
    const dimensions=await page.locator('canvas').evaluate(canvas=>({width:canvas.width,height:canvas.height}));
    let lastWave=0,lastLog=0,lastPerf=0,lastSwitch=0,pressed=new Set(),previous=null,mouseHeld=false;
-   const play={run:run+1,startedUtc:new Date().toISOString(),waves:[],seenKinds:[],weaponShots:{},maxBossArcs:0,maxBossPulses:0,maxBossSummons:0,sawEnraged:false};
+   const play={renderDimensions:runDimensions,run:run+1,startedUtc:new Date().toISOString(),waves:[],seenKinds:[],weaponShots:{},maxBossArcs:0,maxBossPulses:0,maxBossSummons:0,sawEnraged:false};
    while(true){
     s=await snapshot();assert.ok(Date.now()-started<900000,'Full mission exceeded 15 minutes');
     if(s.state==='Victory'||s.state==='Defeat')break;
@@ -115,15 +125,21 @@ for(const channel of channels){
      if(s.weapon!==desired&&s.time-lastSwitch>1.2){await page.keyboard.press('q');lastSwitch=s.time;}
      if(distance<2.5&&s.dodge<=0)await page.keyboard.press('Space');
     }else if(mouseHeld){await page.mouse.up();mouseHeld=false;}
-    if(Date.now()-lastPerf>5000){lastPerf=Date.now();report.performance.push({run:run+1,elapsedSeconds:(Date.now()-started)/1000,wave:s.wave,health:s.health,meanFrameMs:s.meanFrameMs,p95FrameMs:s.p95FrameMs,managedBytes:s.managedBytes,projectiles:s.projectiles,alive:s.alive,...await page.evaluate(()=>({jsHeap:performance.memory?.usedJSHeapSize??null,wasmHeap:window.outpostRuntimeHeapBytes?.()??null}))});}
+    if(Date.now()-lastPerf>5000){lastPerf=Date.now();report.performance.push({run:run+1,elapsedSeconds:(Date.now()-started)/1000,wave:s.wave,health:s.health,meanFrameMs:s.meanFrameMs,p95FrameMs:s.p95FrameMs,managedBytes:s.managedBytes,projectiles:s.projectiles,alive:s.alive,...await page.evaluate(()=>({jsHeap:performance.memory?.usedJSHeapSize??null,wasmHeap:window.outpostRuntimeHeapBytes?.()??null,renderWidth:document.querySelector('canvas').width,renderHeight:document.querySelector('canvas').height}))});}
     if(Date.now()-lastLog>15000){lastLog=Date.now();console.log(`${channel}: run ${run+1} ${((Date.now()-started)/1000).toFixed(0)}s wave${s.wave} hp${s.health} alive${s.alive} shots${s.shots}`);}
+    if(process.env.OUTPOST_REQUIRE_1080==='1')assertRenderTarget(await renderDimensions(page),1920,1080);
     previous=s;await wait(120);
    }
+   play.rawFrameIntervalsMs=await page.evaluate(()=>{window.outpostAuditFramesActive=false;return window.outpostAuditFrames;});play.frameSummary=summarizeFrames(play.rawFrameIntervalsMs);
    await release();assert.equal(s.state,'Victory',`Real playthrough lost at wave ${s.wave}, health ${s.health}`);
    assert.equal(s.cleared,10);assert.equal(s.victoryEvents,1);assert.equal(s.alive,0);assert.ok(s.overdrives>0);
    for(const kind of ['Skitter','Spitter','Bulwark','CoreWarden'])assert.ok(seen.has(kind),`Never encountered ${kind}`);
+   assert.ok(play.maxBossArcs>0&&play.maxBossPulses>0&&play.maxBossSummons>0&&play.sawEnraged,'Missing required boss attack or enrage');
+   for(const weapon of ['pulse-rifle','scatter-cannon'])assert.ok(play.weaponShots[weapon]>0,`No actual shots for ${weapon}`);
+   assert.equal(s.spawned,s.kills,'Spawn/kill counters diverged at victory');
    play.seenKinds=[...seen];play.killsByObservedKind=killed;play.final=s;play.durationSeconds=(Date.now()-started)/1000;play.finishedUtc=new Date().toISOString();play.result='Passed';
    report.playthroughs.push(play);await shot(`run${run+1}-victory`);check(`Full input-driven mission ${run+1}: all ten waves, boss, Overdrive and victory`);
+   if(await page.evaluate(()=>!!document.fullscreenElement)){await page.evaluate(()=>document.exitFullscreen());await wait(400);}
   }
   assert.equal(report.pageErrors.length,0,JSON.stringify(report.pageErrors));assert.equal(report.failedRequests.length,0,JSON.stringify(report.failedRequests));
   assert.equal(report.responses.filter(r=>r.status>=400).length,0);assert.equal(report.console.filter(m=>m.level==='error').length,0,JSON.stringify(report.console));
