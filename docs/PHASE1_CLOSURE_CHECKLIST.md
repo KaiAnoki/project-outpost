@@ -33,3 +33,18 @@ On the developer's Windows desktop, install current 64-bit Chrome and Edge and r
 The frame report measures browser animation callbacks plus Unity telemetry under the input automation load. It is not GPU timing. Managed, JS and WASM readings overlap and must not be added into total memory. Capture Task Manager/Chrome Task Manager peak resident memory separately when that metric is needed. Long soak and broader GPUs remain later profiling unless a current target fails.
 
 The original historical evidence ZIPs remain authenticated byte snapshots with unresolved intended inventories. This current checklist and fresh evidence replace them for acceptance, subject to explicit review of each row.
+
+## Windows operator commands for this exact deployed build
+
+Use the complete closure source ZIP on the developer's Windows desktop. Open PowerShell in the ProjectOutpost folder containing package.json. Install Node and current 64-bit Chrome/Edge if they are not already available, then run:
+
+```powershell
+npm ci
+$env:OUTPOST_EXPECTED_BUILD_ID = '3a334c17a2654af8b929964ca8351845'
+$env:OUTPOST_BROWSER_EVIDENCE = 'TestResults/windows-final'
+node BuildScripts/check-windows.mjs https://outpost-pc-preview.onrender.com/
+```
+
+Keep the browser foreground and the desktop unlocked throughout. The runner performs two complete missions in each browser and checks the actual backing canvas at 1920x1080 throughout. It fails if those requirements are unmet. Save the entire windows-final evidence folder, plus physical display resolution, Windows version, GPU/driver and hardware details. Its report includes OS kernel, CPU, RAM, browser version, build identity, actual render dimensions, raw frame intervals and scoped memory values. Broader GPU compatibility and total process resident memory require separately identified measurements.
+
+Return both browser reports and screenshots for review; do not treat executing the command or installing dependencies as a pass. If Windows or either browser is unavailable, retain the exact blocker. Do not substitute Mac results or a cloud/virtual GPU benchmark for the specified developer desktop performance gate.
