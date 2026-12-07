@@ -75,7 +75,7 @@ Editor executable: `C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Unity.e
 Browser commands used the bundled dependency directory through NODE_PATH (equivalent dependencies are pinned in package-lock.json):
 
 ```powershell
-$env:NODE_PATH = 'C:/Users/mwpup/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'
+$env:NODE_PATH = 'C:[USER_HOME]/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'
 $env:OUTPOST_EXPECTED_BUILD_ID = '9ff7e4636be6451f87db403722acba0b'
 $env:OUTPOST_BROWSER_EVIDENCE = (Resolve-Path docs/evidence).Path + '/local'
 node BuildScripts/check-browser.mjs http://127.0.0.1:8080

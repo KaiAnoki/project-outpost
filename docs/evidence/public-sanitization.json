@@ -1,0 +1,13 @@
+{
+  "files": {
+    "docs/PHASE0_ACCEPTANCE.md": "427725fe1c887d4a4381a0bb8a7fc9fbd34ce2dec4c85b1e0acd0e1ca5a5ffe8",
+    "docs/evidence/EditMode.xml": "3ebae2e65efa66e2864a072feea7f4f1a64fc3dafcd5e5643afa6f7b078fe1db",
+    "docs/evidence/PlayMode.xml": "add4022f70ea6bc48d76f76f171ebd1da670dbff10b20aa5c93a89cad1fe43ab",
+    "docs/evidence/Unity-EditMode.log": "2df0fbd2d67b926605c4d729f0f4a816572f28e80222cf4580cfaee0d6b308fe",
+    "docs/evidence/Unity-PlayMode.log": "450b290429b7399acc9e3156842a01d13c33730d5e5ecd432fbdf9eea564a1aa",
+    "docs/evidence/Unity-Prepare-license-blocked.log": "4edb7ee474af3c2b34865bcc6ee40fae7e9ce449f432be99688e1de7b65d6ed4",
+    "docs/evidence/Unity-Prepare.log": "69e3274929ba96e64ef41cdcd2aaa21eef4317af26a19257fc1592c0312a85e9",
+    "docs/evidence/Unity-Web.log": "70d19d780239ebcdecefa9041cad9406b4d3647b285c7ae75f0fe98f5c60d013"
+  },
+  "scope": "Sanitized copies of historical evidence. Outcomes and timestamps are unchanged. Original identifiers remain in Git history; binary files are excluded. This is not a secret scanner."
+}

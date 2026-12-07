@@ -13,3 +13,7 @@
 .idea/
 node_modules/
 /Assets/Resources/PerformanceTestRun*
+
+# Evidence verification Python cache
+__pycache__/
+*.py[cod]
