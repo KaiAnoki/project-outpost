@@ -1,10 +1,10 @@
-# Current Mac handoff, December 1, 2026
+# Current Mac handoff, December 7, 2026
 
-Continue Phase 1 closure from `phase1-readiness-closure`, based on `phase1-combat` at 8e0ee20acecf8cf4013f76b059c55bba32bb6f3f. The later `phase2-browser-vertical-slice` branch at ddda04751f85b1fe1d2f7928a1bd3c9aa2b7b8cf is preserved and unaccepted. No new Phase 2 or mobile work belongs in this closure branch.
+Continue Phase 1 closure from `phase1-readiness-closure`, based on `phase1-combat` at 8e0ee20acecf8cf4013f76b059c55bba32bb6f3f. The later `phase2-browser-vertical-slice` branch at c3d964f8686fe7eeae2eb29fb8911f67df93d823 preserves ddda047 and remains unaccepted. See [delivery handoff](PHASE1_DELIVERY_HANDOFF.md) for current refs and package verification. No new Phase 2 or mobile work belongs in this closure branch.
 
 Read [current closure results](PHASE1_CLOSURE_RESULTS.md), [status](STATUS.md), and the [evidence checklist](PHASE1_CLOSURE_CHECKLIST.md) first. October completion statements below describe the historical build. They do not approve a changed build or current Windows performance.
 
-The pinned editor is `/Applications/Unity/Unity-6000.3.26f1/Unity.app/Contents/MacOS/Unity`. Set UNITY_EDITOR to that path. Run the EditMode and PlayMode actions separately, then the Web action using the exact committed source. `run-unity.sh Web` derives HEAD when OUTPOST_SOURCE_COMMIT is unset. Do not leave the old hard-coded source stamp in your environment. Let each machine regenerate Library/PackageCache; source archives exclude generated caches.
+The pinned editor is `/Applications/Unity/Unity-6000.3.26f1/Unity.app/Contents/MacOS/Unity`. Set UNITY_EDITOR to that path. If game code or the Web template changes, run the EditMode and PlayMode actions separately, then the Web action using the exact committed source. The unchanged tested binary retains its December 1/2 results; packaging and documentation updates do not require a rebuild. `run-unity.sh Web` derives HEAD when OUTPOST_SOURCE_COMMIT is unset. Do not leave the old hard-coded source stamp in your environment. Let each machine regenerate Library/PackageCache; source archives exclude generated caches.
 
 Run `npm ci`, `npm test`, `check-fullscreen.mjs`, and the maintained combat tools described in the checklist. The real focus scenario uses another tab, not minimize. Windows checks require the actual Windows desktop; Mac results cannot close that gate.
 

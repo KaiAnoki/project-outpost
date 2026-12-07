@@ -1,6 +1,6 @@
-# Phase 1 readiness closure, December 1, 2026
+# Phase 1 readiness closure, updated December 7, 2026
 
-Updated after the Mac was unlocked. Dates in raw evidence are UTC; the resumed checks finished on December 2 UTC, still December 1 in America/New_York.
+Finalization checks on December 7 revalidated the unchanged source, export and live assets and refreshed the delivery evidence. Unity and gameplay results below were executed December 1/2 UTC, not rerun December 7. Updated after the Mac was unlocked. Dates in raw evidence are UTC; the resumed checks finished on December 2 UTC, still December 1 in America/New_York.
 
 ## Decision and remaining approval conditions
 
@@ -18,12 +18,12 @@ Updated after the Mac was unlocked. Dates in raw evidence are UTC; the resumed c
 
 ## Source, build and deployment
 
-- Original Phase 1 branch/head: `phase1-combat` / `8e0ee20acecf8cf4013f76b059c55bba32bb6f3f`, unchanged.
+- Original Phase 1 branch/head: `phase1-combat` / `8e0ee20acecf8cf4013f76b059c55bba32bb6f3f`, preserved as the original baseline. Current phase1-combat is 9de71310049fcec6d02cd819cacb060879567024 after evidence publication updates.
 - Closure source branch: `phase1-readiness-closure`. The complete source ZIP and external receipt identify its final documentation head; the compiled source is `2a93753c8eb6fbcc9edc6a3b7cf015b3fa99a898`.
-- Existing unaccepted later work: `phase2-browser-vertical-slice` / `ddda04751f85b1fe1d2f7928a1bd3c9aa2b7b8cf`, seven commits preserved, not reset or accepted.
+- Existing unaccepted later work: `phase2-browser-vertical-slice` / `c3d964f8686fe7eeae2eb29fb8911f67df93d823`, whose parent ddda047 retains the seven development commits. Later evidence sanitization does not accept that branch. This task leaves the branch untouched.
 - Unity editor: actual Apple silicon `6000.3.26f1`, revision `de8167e7440c`.
 - Unity Web build: `3a334c17a2654af8b929964ca8351845`, exported `2026-12-01T22:20:32.1746550Z`.
-- Preview commit: `8d54bedad6cb7f0ce6b744df485acc475c1d937d`.
+- Deployed preview commit: `8d54bedad6cb7f0ce6b744df485acc475c1d937d`. Current web-preview branch head is `0112a9483e5e0ee52d08e2bc2303e66438c64a79`; all seven exported files remain identical.
 - Existing Render Static Site: `srv-dbbtkeafngtc73a58nsg`; deployment `dep-dc7kpeu7bikc73aium00`, status live.
 - Preview: https://outpost-pc-preview.onrender.com/.
 
@@ -120,4 +120,6 @@ The two historical evidence ZIPs still lack independent original intended invent
 3. If product code or the Web template changes, rerun affected regression checks, actual Unity suites, create a new Unity export/source/build stamp, verify all assets, and repeat local and final deployed acceptance. Documentation-only changes do not require another Unity build.
 4. After Phase 1 approval, carry only reviewed shared fixes into the preserved Phase 2 branch and audit its existing features separately. This closure does not accept those features.
 
-**Verdict: Ready only after the specified Windows conditions pass.**
+**Verdict: Phase 1 blocked until the specified Windows conditions pass.**
+
+See PHASE1_DELIVERY_HANDOFF.md for the final package contract and Windows operator steps. The external receipt records the exact final source commit, SHA-256 hashes and archive counts. December 7 publication checks cover sanitized evidence copies; retained raw test timestamps and outcomes are unchanged.

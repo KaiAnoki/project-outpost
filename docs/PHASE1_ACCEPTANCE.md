@@ -1,6 +1,8 @@
-# Current acceptance notice, December 1, 2026
+# Current acceptance notice, December 7, 2026
 
 The following October record is historical evidence. Current readiness is governed by [closure results](PHASE1_CLOSURE_RESULTS.md) and the [closure checklist](PHASE1_CLOSURE_CHECKLIST.md). Required Windows target-machine checks remain open until actually executed. No unconditional Phase 1 approval or acceptance of the existing Phase 2 branch is implied.
+
+December 7 finalization retains the completed post-unlock Mac/live results and rechecks source/export/deployment integrity. Read [delivery handoff](PHASE1_DELIVERY_HANDOFF.md) before using any older ZIP. The final receipt, reviewed evidence and archive verification identify the current packages. No new Unity test or complete gameplay run is claimed for December 7.
 
 ## Historical October acceptance record
 
