@@ -88,7 +88,7 @@
     "milestone": "Phase 1 ten-wave combat; original primitive placeholder art"
   },
   "result": "Failed",
-  "failure": "page.waitForFunction: Timeout 30000ms exceeded.\n    at arena (C:\\Users\\mwpup\\Documents\\Codex\\2026-10-20\\files-mentioned-by-the-user-wave\\outputs\\ProjectOutpost\\BuildScripts\\check-combat.mjs:26:36)\n    at C:\\Users\\mwpup\\Documents\\Codex\\2026-10-20\\files-mentioned-by-the-user-wave\\outputs\\ProjectOutpost\\BuildScripts\\check-combat.mjs:34:30",
+  "failure": "page.waitForFunction: Timeout 30000ms exceeded.\n    at arena ([USER_HOME]\\Documents\\Codex\\2026-10-20\\files-mentioned-by-the-user-wave\\outputs\\ProjectOutpost\\BuildScripts\\check-combat.mjs:26:36)\n    at [USER_HOME]\\Documents\\Codex\\2026-10-20\\files-mentioned-by-the-user-wave\\outputs\\ProjectOutpost\\BuildScripts\\check-combat.mjs:34:30",
   "lastSnapshot": null,
   "finishedUtc": "2026-10-20T22:28:44.093Z"
 }

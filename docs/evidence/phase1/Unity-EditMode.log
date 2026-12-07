@@ -1,3 +1,4 @@
+[Sanitized public evidence: device identifiers and user paths redacted; original outcomes and timestamps retained.]
 VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 25616)
 [Licensing::Module] Trying to connect to existing licensing client channel...
 [Licensing::IpcConnector] Successfully connected to: "LicenseClient-mwpup" at "2026-10-20T22:20:48.7333087Z"
@@ -14,7 +15,7 @@ Date: 2026-10-20T22:20:48Z
   Session Id:              a8ee3c3b61464e78a363f7379baa161f
   Correlation Id:          803f60d151a1670871c18180febdc8a0
   External correlation Id: 8594708194993838315
-  Machine Id:              zMniLzbco3I25gKSDwAspcd3c8I=
+  Machine Id:              [REDACTED]
 [Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mwpup" (connect: 0.00s, validation: 0.00s, handshake: 0.03s)
 [Licensing::IpcConnector] Successfully connected to: "LicenseClient-mwpup-notifications" at "2026-10-20T22:20:48.7630705Z"
 [Licensing::Module] Error: Access token is unavailable; failed to update
@@ -32,16 +33,16 @@ C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Unity.exe
 -batchmode
 -nographics
 -projectPath
-C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost
+[USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost
 -logFile
-C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\TestResults\EditMode.log
+[USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\TestResults\EditMode.log
 -runTests
 -testPlatform
 EditMode
 -testResults
-C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\TestResults\EditMode.xml
-Successfully changed project path to: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost
-C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
+[USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\TestResults\EditMode.xml
+Successfully changed project path to: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost
+C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
 [UnityMemory] Configuration Parameters - Can be set up in boot.config
     "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
     "memorysetup-temp-allocator-size-audio-worker=65536"
@@ -100,7 +101,7 @@ Refreshing native plugins compatible for Editor in 0.18 ms, found 0 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
 Initialize engine version: 6000.3.26f1 (de8167e7440c)
 [Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Data/Resources/UnitySubsystems
-[Subsystems] Discovering subsystems at path C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/Assets
+[Subsystems] Discovering subsystems at path C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/Assets
 Forcing GfxDevice: Null
 GfxDevice: creating device client; kGfxThreadingModeNonThreaded
 NullGfxDevice:
@@ -166,34 +167,34 @@ Application.AssetDatabase Initial Refresh Start
 [Licensing::Client] Successfully resolved entitlement details
 [Package Manager] Registered 22 packages:
   Packages from [https://packages.unity.com]:
-    com.unity.inputsystem@1.20.1 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.inputsystem@2436e68c60c4)
-    com.unity.searcher@4.9.5 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.searcher@a463122f2c00)
-    com.unity.burst@1.8.30 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.burst@2f3d916873ea)
-    com.unity.mathematics@1.3.3 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.mathematics@19a9377c4ffa)
-    com.unity.collections@2.6.8 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.collections@84e8eb3fc12e)
-    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
-    com.unity.test-framework.performance@3.5.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.test-framework.performance@8b56083ec0f0)
+    com.unity.inputsystem@1.20.1 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.inputsystem@2436e68c60c4)
+    com.unity.searcher@4.9.5 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.burst@1.8.30 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.burst@2f3d916873ea)
+    com.unity.mathematics@1.3.3 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.mathematics@19a9377c4ffa)
+    com.unity.collections@2.6.8 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.collections@84e8eb3fc12e)
+    com.unity.nuget.mono-cecil@1.11.6 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.test-framework.performance@3.5.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.test-framework.performance@8b56083ec0f0)
   Built-in packages:
-    com.unity.render-pipelines.universal@17.3.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.render-pipelines.universal@746735fb06f2)
-    com.unity.test-framework@1.6.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.test-framework@bd7f943e9647)
-    com.unity.modules.audio@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.audio)
-    com.unity.modules.imgui@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.imgui)
-    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.jsonserialize)
-    com.unity.modules.physics@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.physics)
-    com.unity.modules.ui@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.ui)
-    com.unity.ext.nunit@2.0.5 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.ext.nunit@d8c07649098d)
-    com.unity.render-pipelines.core@17.3.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.render-pipelines.core@9e589b64c45d)
-    com.unity.shadergraph@17.3.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.shadergraph@9b839d46559e)
-    com.unity.render-pipelines.universal-config@17.0.3 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.render-pipelines.universal-config@8dc1aab4af1d)
-    com.unity.modules.uielements@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.uielements)
-    com.unity.ugui@2.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.ugui@0e6b3c20b946)
-    com.unity.modules.terrain@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.terrain)
-    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.render-pipelines.universal@17.3.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.render-pipelines.universal@746735fb06f2)
+    com.unity.test-framework@1.6.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.test-framework@bd7f943e9647)
+    com.unity.modules.audio@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.imgui@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.physics@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.ui@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.ui)
+    com.unity.ext.nunit@2.0.5 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.ext.nunit@d8c07649098d)
+    com.unity.render-pipelines.core@17.3.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.render-pipelines.core@9e589b64c45d)
+    com.unity.shadergraph@17.3.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.shadergraph@9b839d46559e)
+    com.unity.render-pipelines.universal-config@17.0.3 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.render-pipelines.universal-config@8dc1aab4af1d)
+    com.unity.modules.uielements@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.ugui@2.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.ugui@0e6b3c20b946)
+    com.unity.modules.terrain@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.hierarchycore@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.hierarchycore)
 [Subsystems] No new subsystems found in resolved package list.
 [Package Manager] Done registering packages in 0.01 seconds
 [ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
 Starting: C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/2000b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
-WorkingDir: C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
+WorkingDir: C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
 DisplayProgressbar: Compiling Scripts
 ExitCode: 0 Duration: 1s146ms
 [506/640    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
@@ -520,7 +521,7 @@ Asset Pipeline Refresh (id=ad569c47e4f797e4a8afa19cb843ce1b): Total: 3.207 secon
 	Untracked: 24.473ms
 
 [UnityConnectServicesConfig] config is NOT valid, switching to default
-Created GICache directory at C:/Users/mwpup/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.015s, timestamps: [5.469 - 5.484]
+Created GICache directory at C:[USER_HOME]/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.015s, timestamps: [5.469 - 5.484]
 Unloading 93 Unused Serialized files (Serialized files now loaded: 0)
 Unloading 165 unused Assets / (11.5 MB). Loaded Objects now: 4503.
 Memory consumption went from 217.7 MB to 206.1 MB.
@@ -541,8 +542,8 @@ UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
 
 (Filename: ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
 
-Saving results to: C:/Users/mwpup/AppData/LocalLow/Independent/Project Outpost\TestResults.xml
-Saving results to: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\TestResults\EditMode.xml
+Saving results to: C:[USER_HOME]/AppData/LocalLow/Independent/Project Outpost\TestResults.xml
+Saving results to: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\TestResults\EditMode.xml
 Executing IPostBuildCleanup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()

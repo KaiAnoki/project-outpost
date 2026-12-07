@@ -140,7 +140,7 @@
     "enemies": []
   },
   "result": "Failed",
-  "failure": "AssertionError [ERR_ASSERTION]: [{\"url\":\"http://127.0.0.1:8080/Build/WebPreview.wasm.unityweb\",\"error\":\"net::ERR_ABORTED\"}]\n\n1 !== 0\n\n    at file:///C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/BuildScripts/check-combat.mjs:122:85",
+  "failure": "AssertionError [ERR_ASSERTION]: [{\"url\":\"http://127.0.0.1:8080/Build/WebPreview.wasm.unityweb\",\"error\":\"net::ERR_ABORTED\"}]\n\n1 !== 0\n\n    at file:///C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/BuildScripts/check-combat.mjs:122:85",
   "lastSnapshot": {
     "scene": "Arena01",
     "state": "Preparing",

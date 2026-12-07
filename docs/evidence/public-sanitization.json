@@ -1,0 +1,30 @@
+{
+  "files": {
+    "docs/PHASE0_ACCEPTANCE.md": "427725fe1c887d4a4381a0bb8a7fc9fbd34ce2dec4c85b1e0acd0e1ca5a5ffe8",
+    "docs/evidence/EditMode.xml": "3ebae2e65efa66e2864a072feea7f4f1a64fc3dafcd5e5643afa6f7b078fe1db",
+    "docs/evidence/PlayMode.xml": "add4022f70ea6bc48d76f76f171ebd1da670dbff10b20aa5c93a89cad1fe43ab",
+    "docs/evidence/Unity-EditMode.log": "2df0fbd2d67b926605c4d729f0f4a816572f28e80222cf4580cfaee0d6b308fe",
+    "docs/evidence/Unity-PlayMode.log": "450b290429b7399acc9e3156842a01d13c33730d5e5ecd432fbdf9eea564a1aa",
+    "docs/evidence/Unity-Prepare-license-blocked.log": "4edb7ee474af3c2b34865bcc6ee40fae7e9ce449f432be99688e1de7b65d6ed4",
+    "docs/evidence/Unity-Prepare.log": "69e3274929ba96e64ef41cdcd2aaa21eef4317af26a19257fc1592c0312a85e9",
+    "docs/evidence/Unity-Web.log": "70d19d780239ebcdecefa9041cad9406b4d3647b285c7ae75f0fe98f5c60d013",
+    "docs/evidence/phase1/EditMode.xml": "1a7a11ae6d9ef099109c6b288b247ae15f336063ae28a324dae7cb8af79af46a",
+    "docs/evidence/phase1/PlayMode.xml": "4eeacffbf00648f7b872341b17c46fafe516e8a59b49a4bf8dab541ffc98482f",
+    "docs/evidence/phase1/Unity-EditMode.log": "b184ca521a4b9e4cae3ba5a0fdb1a0cba2ba162a250970bac7f3c172d48401f0",
+    "docs/evidence/phase1/Unity-PlayMode.log": "1e8836350a99f32348a442898eb7fa36e472e4a08994153d83d9be2867a78664",
+    "docs/evidence/phase1/Unity-Prepare.log": "80df756b4a2b42a077be46ff9eeace7abbcd329ec8bad553fed07993da2c5695",
+    "docs/evidence/phase1/Unity-Web.log": "4cf234a35e8ff9a1c8658a58586758ade5d2739c7dd51534e447edcb3b4b47f5",
+    "docs/evidence/phase1/baseline/EditMode.xml": "160b1556eaf2e8c267f2e3caff5e95194df1d05e5db1ba421ec20422b4123b56",
+    "docs/evidence/phase1/baseline/PlayMode.xml": "852caeb091e1e059bd56885d19f34f9508eb247f9c13dd9d4b8e4ceadaaa5922",
+    "docs/evidence/phase1/history/edge-aborted-wasm-report.json": "708c1d991b0afc9fe224f87f3d1d79eb47373819eda7c7c8a1e5439a98f3d5b1",
+    "docs/evidence/phase1/history/home-readiness-chrome-report.json": "75b541d94be3564d2a6257d45893e759fb1282272c7ca1bd794aea68140a9aec",
+    "docs/evidence/phase1/history/home-readiness-msedge-report.json": "c658037ef6ede4cad326ba097dfa693e44943b3faba6a66a641ff89af3ea43da",
+    "docs/evidence/phase1/integration-initial.xml": "98824a7548291cc5e2da06af3873af17f9e51254dfc69343d87406cf1b01f926",
+    "docs/evidence/phase1/mac-launcher-contract.txt": "d303c3f0508f1013e8c90ec398f96114d2ea32fc053c49617ab9054fd93126c4",
+    "docs/evidence/phase1/navigation-overlap-red.xml": "b305a674556d8e3eb439718655794c7f8bcef5842afb9fff01a7b05f3e43911c",
+    "docs/evidence/phase1/projectile-overlap-red.xml": "f73a654b0b8aaa08e830763c0e98ab1115f136b017d48821b29455e54d0224aa",
+    "docs/evidence/phase1/rules-data-red.txt": "6d09031677c9bcb49da4dd97db87d92bc8cf7a4720330afd1dfa74c4d574eaae",
+    "docs/evidence/phase1/rules-red.txt": "5158dcdcffc24aa92de2e85de8454936ed577c08846944de6e3bfebe26ee4932"
+  },
+  "scope": "Sanitized copies of historical evidence. Outcomes and timestamps are unchanged. Original identifiers remain in Git history; binary files are excluded. This is not a secret scanner."
+}

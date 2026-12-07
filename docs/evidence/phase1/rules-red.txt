@@ -1,4 +1,4 @@
-Exception: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\BuildScripts\Test-CombatCore.ps1:13
+Exception: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\BuildScripts\Test-CombatCore.ps1:13
 Line |
   13 |          throw "Missing production API source: $source"
      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

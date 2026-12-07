@@ -4,7 +4,7 @@
     <properties>
       <property name="platform" value="EditMode" />
     </properties>
-    <test-suite type="Assembly" id="1026" name="Outpost.EditModeTests.dll" fullname="C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/Library/ScriptAssemblies/Outpost.EditModeTests.dll" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.041373" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1026" name="Outpost.EditModeTests.dll" fullname="C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/Library/ScriptAssemblies/Outpost.EditModeTests.dll" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-10-20 22:20:57Z" end-time="2026-10-20 22:20:57Z" duration="0.041373" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
         <property name="_PID" value="32152" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
@@ -157,7 +157,7 @@
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
-              <output><![CDATA[Saving results to: C:/Users/mwpup/AppData/LocalLow/Independent/Project Outpost\TestResults.xml
+              <output><![CDATA[Saving results to: C:[USER_HOME]/AppData/LocalLow/Independent/Project Outpost\TestResults.xml
 ]]></output>
             </test-case>
           </test-suite>
