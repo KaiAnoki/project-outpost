@@ -1,3 +1,4 @@
+[Sanitized public evidence: device identifiers and user paths redacted; original outcomes and timestamps retained.]
 VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 34984)
 [Licensing::Module] Trying to connect to existing licensing client channel...
 Built from '6000.3/staging' branch; Version is '6000.3.26f1 (de8167e7440c) revision 14582119'; Using compiler version '194234433'; Build Type 'Release'
@@ -25,14 +26,14 @@ C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Unity.exe
 -batchmode
 -nographics
 -projectPath
-C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost
+[USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost
 -logFile
-C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\TestResults\Prepare.log
+[USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\TestResults\Prepare.log
 -executeMethod
 Outpost.Editor.ProjectSetup.PrepareFoundation
 -quit
-Successfully changed project path to: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost
-C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
+Successfully changed project path to: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost
+C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
 [UnityMemory] Configuration Parameters - Can be set up in boot.config
     "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
     "memorysetup-temp-allocator-size-audio-worker=65536"

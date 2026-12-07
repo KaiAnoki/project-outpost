@@ -1,6 +1,8 @@
 param([string]$OutputPath)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
+& python (Join-Path $PSScriptRoot 'sanitize-evidence.py') --root $projectRoot --check
+if ($LASTEXITCODE -ne 0) { throw 'Public evidence privacy check failed. Run sanitize-evidence.py --write and review the diff.' }
 if (-not $OutputPath) { $OutputPath = Join-Path (Split-Path $projectRoot -Parent) 'ProjectOutpost-source.zip' }
 $OutputPath = [IO.Path]::GetFullPath($OutputPath)
 $sourceFiles = @(& git -C $projectRoot -c core.quotepath=false ls-files --cached --others --exclude-standard | Sort-Object -Unique)

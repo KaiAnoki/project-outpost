@@ -7,7 +7,7 @@
     <failure>
       <message><![CDATA[One or more child tests had errors]]></message>
     </failure>
-    <test-suite type="Assembly" id="1022" name="Outpost.PlayModeTests.dll" fullname="C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/Library/ScriptAssemblies/Outpost.PlayModeTests.dll" runstate="Runnable" testcasecount="19" result="Failed" site="Child" start-time="2026-10-20 22:23:06Z" end-time="2026-10-20 22:23:11Z" duration="5.597197" total="19" passed="17" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1022" name="Outpost.PlayModeTests.dll" fullname="C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/Library/ScriptAssemblies/Outpost.PlayModeTests.dll" runstate="Runnable" testcasecount="19" result="Failed" site="Child" start-time="2026-10-20 22:23:06Z" end-time="2026-10-20 22:23:11Z" duration="5.597197" total="19" passed="17" failed="2" inconclusive="0" skipped="0" asserts="0">
       <properties>
         <property name="_PID" value="38320" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
@@ -84,7 +84,7 @@
                 <message><![CDATA[  Expected: greater than 0
   But was:  0
 ]]></message>
-                <stack-trace><![CDATA[at Outpost.Tests.CombatIntegrationTests+<NavigationReachesPilotHuggingCover>d__8.MoveNext () [0x00078] in C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Assets\_Project\Tests\PlayMode\CombatIntegrationTests.cs:108
+                <stack-trace><![CDATA[at Outpost.Tests.CombatIntegrationTests+<NavigationReachesPilotHuggingCover>d__8.MoveNext () [0x00078] in [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Assets\_Project\Tests\PlayMode\CombatIntegrationTests.cs:108
 at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
 ]]></stack-trace>
               </failure>
@@ -107,7 +107,7 @@ at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .
   Expected: 22
   But was:  35.0f
 ]]></message>
-                <stack-trace><![CDATA[at Outpost.Tests.CombatIntegrationTests+<ProjectileStartingInsideTargetOrCoverCannotTunnel>d__5.MoveNext () [0x000bb] in C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Assets\_Project\Tests\PlayMode\CombatIntegrationTests.cs:73
+                <stack-trace><![CDATA[at Outpost.Tests.CombatIntegrationTests+<ProjectileStartingInsideTargetOrCoverCannotTunnel>d__5.MoveNext () [0x000bb] in [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Assets\_Project\Tests\PlayMode\CombatIntegrationTests.cs:73
 at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
 ]]></stack-trace>
               </failure>
@@ -184,7 +184,7 @@ at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
-              <output><![CDATA[Saving results to: C:/Users/mwpup/AppData/LocalLow/Independent/Project Outpost\TestResults.xml
+              <output><![CDATA[Saving results to: C:[USER_HOME]/AppData/LocalLow/Independent/Project Outpost\TestResults.xml
 ]]></output>
             </test-case>
           </test-suite>
