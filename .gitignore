@@ -15,3 +15,7 @@ node_modules/
 /Assets/Resources/PerformanceTestRun*
 # Unity performance-test framework creates this temporary Resources folder.
 /Assets/Resources.meta
+
+# Evidence verification Python cache
+__pycache__/
+*.py[cod]

@@ -1,6 +1,6 @@
-Add-Type: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\BuildScripts\Test-CombatCore.ps1:21
+Add-Type: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\BuildScripts\Test-CombatCore.ps1:21
 Line |
   21 |  Add-Type -Path ($sources | ForEach-Object { Join-Path $ProjectRoot $_ …
      |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
      |
-     | C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Assets\_Project\Tests\EditMode\CombatRulesTests.cs(294,29): error CS0246: The type or namespace name 'WaveRules' could not be found (are you missing a using directive or an assembly reference?)             var rules = new WaveRules                             ^
+     | [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Assets\_Project\Tests\EditMode\CombatRulesTests.cs(294,29): error CS0246: The type or namespace name 'WaveRules' could not be found (are you missing a using directive or an assembly reference?)             var rules = new WaveRules                             ^
