@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Package committed source and exported bytes; verify ZIPs against independent inputs."""
-import argparse,hashlib,json,subprocess,zipfile
+import argparse,hashlib,json,subprocess,zipfile,sys,runpy
 from pathlib import Path
 
 root=Path(__file__).resolve().parent.parent
@@ -18,6 +18,13 @@ def archive(path,files):
 
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--output',required=True);parser.add_argument('--evidence',required=True);args=parser.parse_args()
+ subprocess.check_call([sys.executable,str(root/'BuildScripts/sanitize-evidence.py'),'--check'])
+ privacy=runpy.run_path(str(root/'BuildScripts/sanitize-evidence.py'))['sanitize']
+ external=Path(args.evidence).resolve()
+ for captured in external.rglob('*'):
+  if captured.is_file() and captured.suffix.lower() in {'.log','.xml','.json','.md','.txt','.csv','.html','.yaml','.yml'}:
+   original=captured.read_text(encoding='utf-8')
+   assert privacy(original)==original,'Sanitize external evidence before packaging: '+captured.name
  out=Path(args.output).resolve();out.mkdir(parents=True,exist_ok=True);evidence=Path(args.evidence).resolve()
  assert not git('status','--porcelain').strip(),'Commit source and status documents before packaging'
  head=git('rev-parse','HEAD').decode().strip()

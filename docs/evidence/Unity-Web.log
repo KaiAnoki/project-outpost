@@ -1,3 +1,4 @@
+[Sanitized public evidence: device identifiers and user paths redacted; original outcomes and timestamps retained.]
 VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 33348)
 [Licensing::Module] Trying to connect to existing licensing client channel...
 Built from '6000.3/staging' branch; Version is '6000.3.26f1 (de8167e7440c) revision 14582119'; Using compiler version '194234433'; Build Type 'Release'
@@ -29,16 +30,16 @@ C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Unity.exe
 -batchmode
 -nographics
 -projectPath
-C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost
+[USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost
 -logFile
-C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\TestResults\Web.log
+[USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\TestResults\Web.log
 -buildTarget
 WebGL
 -executeMethod
 Outpost.Editor.WebBuild.Export
 -quit
-Successfully changed project path to: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost
-C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
+Successfully changed project path to: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost
+C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
 [UnityMemory] Configuration Parameters - Can be set up in boot.config
     "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
     "memorysetup-temp-allocator-size-audio-worker=65536"
@@ -99,7 +100,7 @@ Refreshing native plugins compatible for Editor in 0.05 ms, found 0 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
 Initialize engine version: 6000.3.26f1 (de8167e7440c)
 [Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Data/Resources/UnitySubsystems
-[Subsystems] Discovering subsystems at path C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/Assets
+[Subsystems] Discovering subsystems at path C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost/Assets
 Forcing GfxDevice: Null
 GfxDevice: creating device client; kGfxThreadingModeNonThreaded
 NullGfxDevice:
@@ -165,33 +166,33 @@ Application.AssetDatabase Initial Refresh Start
 [Licensing::Client] Successfully resolved entitlement details
 [Package Manager] Registered 22 packages:
   Packages from [https://packages.unity.com]:
-    com.unity.inputsystem@1.20.1 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.inputsystem@2436e68c60c4)
-    com.unity.searcher@4.9.5 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.searcher@a463122f2c00)
-    com.unity.burst@1.8.30 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.burst@2f3d916873ea)
-    com.unity.mathematics@1.3.3 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.mathematics@19a9377c4ffa)
-    com.unity.collections@2.6.8 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.collections@84e8eb3fc12e)
-    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
-    com.unity.test-framework.performance@3.5.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.test-framework.performance@8b56083ec0f0)
+    com.unity.inputsystem@1.20.1 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.inputsystem@2436e68c60c4)
+    com.unity.searcher@4.9.5 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.burst@1.8.30 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.burst@2f3d916873ea)
+    com.unity.mathematics@1.3.3 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.mathematics@19a9377c4ffa)
+    com.unity.collections@2.6.8 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.collections@84e8eb3fc12e)
+    com.unity.nuget.mono-cecil@1.11.6 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.test-framework.performance@3.5.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.test-framework.performance@8b56083ec0f0)
   Built-in packages:
-    com.unity.render-pipelines.universal@17.3.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.render-pipelines.universal@746735fb06f2)
-    com.unity.test-framework@1.6.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.test-framework@bd7f943e9647)
-    com.unity.modules.audio@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.audio)
-    com.unity.modules.imgui@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.imgui)
-    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.jsonserialize)
-    com.unity.modules.physics@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.physics)
-    com.unity.modules.ui@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.ui)
-    com.unity.ext.nunit@2.0.5 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.ext.nunit@d8c07649098d)
-    com.unity.render-pipelines.core@17.3.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.render-pipelines.core@9e589b64c45d)
-    com.unity.shadergraph@17.3.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.shadergraph@9b839d46559e)
-    com.unity.render-pipelines.universal-config@17.0.3 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.render-pipelines.universal-config@8dc1aab4af1d)
-    com.unity.modules.uielements@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.uielements)
-    com.unity.ugui@2.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.ugui@0e6b3c20b946)
-    com.unity.modules.terrain@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.terrain)
-    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\mwpup\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.render-pipelines.universal@17.3.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.render-pipelines.universal@746735fb06f2)
+    com.unity.test-framework@1.6.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.test-framework@bd7f943e9647)
+    com.unity.modules.audio@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.imgui@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.physics@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.ui@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.ui)
+    com.unity.ext.nunit@2.0.5 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.ext.nunit@d8c07649098d)
+    com.unity.render-pipelines.core@17.3.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.render-pipelines.core@9e589b64c45d)
+    com.unity.shadergraph@17.3.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.shadergraph@9b839d46559e)
+    com.unity.render-pipelines.universal-config@17.0.3 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.render-pipelines.universal-config@8dc1aab4af1d)
+    com.unity.modules.uielements@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.ugui@2.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.ugui@0e6b3c20b946)
+    com.unity.modules.terrain@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.hierarchycore@1.0.0 (location: [USER_HOME]\Documents\Codex\2026-10-20\files-mentioned-by-the-user-wave\outputs\ProjectOutpost\Library\PackageCache\com.unity.modules.hierarchycore)
 [Subsystems] No new subsystems found in resolved package list.
 [Package Manager] Done registering packages in 0.01 seconds
 Starting: C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/2000b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
-WorkingDir: C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
+WorkingDir: C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
 DisplayProgressbar: Compiling Scripts
 ExitCode: 0 Duration: 0s189ms
 [381/640    0s] WriteResponseFile Library/Bee/artifacts/rsp/4747638433968585886.rsp
@@ -392,7 +393,7 @@ Preloading 0 native plugins for Editor in 0.00 ms.
 Asset Pipeline Refresh (id=6e2b3aafe10292a49a51d1225a6432df): Total: 0.015 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
 Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
 Starting: C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/2000b0aESkipCompile.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
-WorkingDir: C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
+WorkingDir: C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
 ExitCode: 0 Duration: 0s51ms
 *** Tundra build success (0.02 seconds), 0 items updated, 4 evaluated
 Total cache size 64031761
@@ -405,7 +406,7 @@ Asset Pipeline Refresh (id=373856facbbe5d948b7eae53b59d344e): Total: 0.035 secon
 [ScriptCompilation] Requested script compilation because: Recompiling scripts for player build.
 BuildPlayer: start building target 20
 Starting: C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/2000b0aP.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
-WorkingDir: C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
+WorkingDir: C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
 ExitCode: 0 Duration: 0s221ms
 [328/461    0s] WriteResponseFile Library/Bee/artifacts/rsp/4747638433968585886.rsp
 [401/461    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
@@ -463,7 +464,7 @@ Unloading 44 unused Assets / (1.1 MB). Loaded Objects now: 4465.
 Memory consumption went from 162.6 MB to 161.5 MB.
 Total: 4.525900 ms (FindLiveObjects: 0.147800 ms CreateObjectMapping: 0.042600 ms MarkObjects: 4.012700 ms  DeleteObjects: 0.322200 ms)
 
-Created GICache directory at C:/Users/mwpup/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.014s, timestamps: [5.364 - 5.377]
+Created GICache directory at C:[USER_HOME]/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.014s, timestamps: [5.364 - 5.377]
 Opening scene 'Assets/_Project/Scenes/Home.unity'
 Unloading 43 Unused Serialized files (Serialized files now loaded: 0)
 Loaded scene 'Assets/_Project/Scenes/Home.unity'
@@ -2316,20 +2317,20 @@ Level 2 'Assets/_Project/Scenes/Arena01.unity' uses 99.7 KB compressed / 421.4 K
 Total compressed size 452.7 KB. Total uncompressed size 4.0 MB.
 SpriteAtlasDatabase::Cleanup
 Starting: C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --dagfile="Library/Bee/Playera2e23848.dag" --profile="Library/Bee/backend1.traceevents" Player
-WorkingDir: C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
+WorkingDir: C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
 ExitCode: 4 Duration: 0s37ms
 Starting: C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Data\netcorerun\netcorerun.exe "C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Data\PlaybackEngines\WebGLSupport\WebGLPlayerBuildProgram.exe" "C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Data/PlaybackEngines/WebGLSupport/Bee;C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Data/Tools/BuildPipeline" "Library/Bee/Playera2e23848.dag.json" "Library/Bee/Playera2e23848-inputdata.json" "Library\Bee\buildprogram0.traceevents"
-WorkingDir: C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
+WorkingDir: C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
 DisplayProgressbar: Incremental Player Build
 ExitCode: 0 Duration: 0s335ms
 Starting: C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --dagfile="Library/Bee/Playera2e23848.dag" --dagfilejson="Library\Bee\Playera2e23848.dag.json" --profile="Library/Bee/backend2.traceevents" Player
-WorkingDir: C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
+WorkingDir: C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
 Starting: C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Data\netcorerun\netcorerun.exe "C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Data\PlaybackEngines\WebGLSupport\WebGLPlayerBuildProgram.exe" "C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Data/PlaybackEngines/WebGLSupport/Bee;C:/Program Files/Unity/Hub/Editor/6000.3.26f1/Editor/Data/Tools/BuildPipeline" "Library/Bee/Playera2e23848.dag.json" "Library/Bee/Playera2e23848-inputdata.json" "Library\Bee\buildprogram1.traceevents"
-WorkingDir: C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
+WorkingDir: C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
 ExitCode: 4 Duration: 3s84ms
 ExitCode: 0 Duration: 0s325ms
 Starting: C:\Program Files\Unity\Hub\Editor\6000.3.26f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --dagfile="Library/Bee/Playera2e23848.dag" --dagfilejson="Library\Bee\Playera2e23848.dag.json" --profile="Library/Bee/backend3.traceevents" Player
-WorkingDir: C:/Users/mwpup/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
+WorkingDir: C:[USER_HOME]/Documents/Codex/2026-10-20/files-mentioned-by-the-user-wave/outputs/ProjectOutpost
 ExitCode: 0 Duration: 1m:20s
 [websockify wrapper] Start node and websockify.js
 [Licensing::Client] Successfully resolved entitlement details
@@ -2903,7 +2904,7 @@ Used Assets and files from the Resources folder, sorted by uncompressed size:
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/State/IInputStateChangeMonitor.cs
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/iOS/IOSGameController.cs
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/XInput/XInputControllerWindows.cs
- 0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/Users/InputUserAccountHandle.cs
+ 0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins[USER_HOME]
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/Switch/SwitchProControllerHID.cs
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/OSX/OSXGameController.cs
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/EnhancedTouch/EnhancedTouchSupport.cs
@@ -3060,7 +3061,7 @@ Used Assets and files from the Resources folder, sorted by uncompressed size:
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/State/InputStateHistory.cs
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/State/InputStateBuffers.cs
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/State/IInputStateTypeInfo.cs
- 0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/Users/InputUserSettings.cs
+ 0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins[USER_HOME]
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/Switch/SwitchProController.cs
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/EnhancedTouch/TouchSimulation.cs
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/NativeInputRuntime.cs
@@ -3306,7 +3307,7 @@ Used Assets and files from the Resources folder, sorted by uncompressed size:
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/State/InputState.cs
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/WebGL/WebGLSupport.cs
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/WebGL/WebGLGamepad.cs
- 0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/Users/InputUser.cs
+ 0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins[USER_HOME]
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/Linux/LinuxSupport.cs
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/EnhancedTouch/Touch.cs
  0.1 kb	 0.0% Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/EnhancedTouch/Finger.cs
